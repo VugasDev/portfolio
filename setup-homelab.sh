@@ -20,9 +20,18 @@ else
   git -C "$DEPLOY_DIR" pull --ff-only
 fi
 
-# 2. .env aus Bitwarden generieren (bw serve muss laufen & entsperrt sein)
-echo "--> Generiere .env aus Bitwarden (bw serve)"
-bash "$DEPLOY_DIR/deploy/bw-sync-env.sh"
+# 2. .env prüfen
+# Der Vault-Anschluss war hier nie in Betrieb: Auf LXC 115 gibt es weder bw-Binary
+# noch Master-Passwort, und im Vault existiert kein portfolio-* Item. Die zugehörigen
+# Skripte wurden am 2026-08-08 entfernt, weil sie beim Aufruf ohnehin abgebrochen
+# hätten. Die .env wird derzeit von Hand gepflegt; der Anschluss über `bw-get`
+# (siehe vault/bw-get/README.md) ist als BL-037 geplant.
+if [ ! -f "$DEPLOY_DIR/.env" ]; then
+  echo "FEHLER: $DEPLOY_DIR/.env fehlt." >&2
+  echo "        Variablen siehe .env.example; Werte von Hand eintragen (chmod 600)." >&2
+  exit 1
+fi
+echo "--> .env vorhanden"
 
 # 3. Docker Compose starten
 echo "--> Starte Docker Stack"
