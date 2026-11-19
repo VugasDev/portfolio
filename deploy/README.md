@@ -68,16 +68,17 @@ touch /opt/portfolio/.deploy-trigger
 
 ## Secrets
 
-Die `.env` auf LXC 115 wird derzeit **von Hand gepflegt** (`chmod 600`). Die erwarteten
-Variablen stehen in `.env.example`.
+Seit 2026-11-19 (BL-037) entsteht die `.env` auf LXC 115 aus Vaultwarden:
 
-Hier stand früher eine Anleitung zur Generierung aus Vaultwarden über `bw serve`. Diese
-Kette war **nie in Betrieb**: Auf LXC 115 gibt es weder ein `bw`-Binary noch eine
-`bw-serve`-Unit noch ein Master-Passwort, und im Vault existiert kein einziges
-`portfolio-*` Item. Die vier zugehörigen Skripte (`bw-serve-wrapper.sh`,
-`bw-serve.service`, `bw-sync-env.sh`, `refresh-secrets.sh`) wurden am 2026-08-08
-entfernt, weil sie beim Aufruf ohnehin abgebrochen wären.
+    /opt/portfolio/deploy/vault-sync-env.sh --dry-run   # sind alle Secrets lesbar?
+    /opt/portfolio/deploy/vault-sync-env.sh --pruefen   # Abgleich mit der bestehenden .env (ohne Werte)
+    /opt/portfolio/deploy/vault-sync-env.sh             # .env schreiben (0600, atomar)
 
-Der Anschluss an den Vault ist als **BL-037** geplant und läuft dann über `bw-get` — den
-zentralen Zugriffsweg über LXC 120, den alle Projekte gemeinsam nutzen. Anleitung:
-`vault/bw-get/README.md`. Als Vorlage dient `status-dashboard/deploy/bw-sync-env.sh`.
+Geheim und im Vault sind `portfolio-WEBHOOK_SECRET`, `portfolio-NEWT_SECRET` und
+`portfolio-OAUTH_CLIENT_SECRET`. Die übrigen Werte (`NEWT_ID`, `OAUTH_CLIENT_ID`, `ORIGINS`,
+`REDIRECT_URL`) sind Konstanten im Skript. Gelesen wird mit `vault-get` über den zentralen
+Server auf LXC 120. Der Schlüssel `/root/.ssh/vault-get` darf nur Items `portfolio-*` lesen.
+Ein Secret ändern: neuen Wert per `vault-put portfolio-<VAR>` ablegen, dann das Skript
+ausführen und die Container neu starten (`docker compose up -d`).
+
+Der frühere, nie in Betrieb genommene `bw serve`-Weg wurde 2026-08-08 entfernt.
