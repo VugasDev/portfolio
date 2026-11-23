@@ -14,12 +14,12 @@ const copy = {
       ['Role',       'Fachinformatiker Systemintegration (i.&thinsp;A.)'],
       ['Ausbildung', '3. Lehrjahr &middot; AP1: 87 Pkt. &middot; Abschluss vsl. Winter 2026/27'],
       ['Studium',    'Bachelor Professional in IT (IHK) &mdash; seit 09/2026, berufsbegleitend'],
-      ['Zertifikate','KMK-Fremdsprachenzertifikat Englisch C1 &middot; Cisco CCNA (in Vorbereitung)'],
+      ['Zertifikate','KMK-Fremdsprachenzertifikat Englisch C1 &middot; Cisco CCNA1 &ndash; Introduction to Networks (abgeschlossen)'],
       ['Location',   'Duisburg, Deutschland'],
       ['Stack',      'Proxmox / Docker / OPNsense'],
       ['Contact',    'contact@vugas.de'],
       ['Ziel',       'IT-Security &amp; Netzwerke, KI im Einsatz, Ausbildereignung'],
-      ['Status',     'Offen f&uuml;r Junior-Positionen ab Abschluss'],
+      ['Status',     'Offen f&uuml;r Junior-Positionen, voraussichtlich ab 03/2027'],
       ['Unterlagen', 'Vollst&auml;ndige Bewerbungsunterlagen auf Anfrage'],
     ],
     nowItems: [
@@ -28,10 +28,10 @@ const copy = {
       'Paperless reparieren und den Dokumentenbestand nachscannen',
     ],
     builds: [
-      ['INFRA',  'Proxmox-Hypervisor, VLANs, Zero-Trust-Firewall via OPNsense, IPsec Site-to-Site (IKEv2).'],
+      ['INFRA',  'Proxmox-Hypervisor, VLANs, Zero-Trust-Firewall via OPNsense, WireGuard-Fernzugang.'],
       ['MEDIA',  'Jellyfin-Medienserver mit *arr-Automatisierung &mdash; Metadaten, Untertitel (Bazarr), reproduzierbare Qualit&auml;tsprofile (Recyclarr), Hardware-Transcoding per NVENC.'],
       ['AUTO',   'n8n-Workflows, lokale Modelle via Ollama, Claude Code und Claude API f&uuml;r komplexere Aufgaben.'],
-      ['TOOLS',  'Eigene MCP-Server f&uuml;r Claude Code, CLI-Tools, kleine Dashboards.'],
+      ['TOOLS',  'CLI-Tools, kleine Dashboards, Automatisierung per API.'],
     ],
   },
   en: {
@@ -41,12 +41,12 @@ const copy = {
       ['Role',       'IT specialist for system integration (apprentice)'],
       ['Training',   '3rd year &middot; intermediate exam: 87/100 &middot; graduating winter 2026/27'],
       ['Studies',    'Bachelor Professional in IT (IHK) &mdash; since 09/2026, part-time'],
-      ['Certificates','KMK foreign language certificate English C1 &middot; Cisco CCNA (in preparation)'],
+      ['Certificates','KMK foreign language certificate English C1 &middot; Cisco CCNA1 &ndash; Introduction to Networks (completed)'],
       ['Location',   'Duisburg, Germany'],
       ['Stack',      'Proxmox / Docker / OPNsense'],
       ['Contact',    'contact@vugas.de'],
       ['Goals',      'IT security &amp; networking, AI in practice, trainer qualification'],
-      ['Status',     'Open to junior positions after graduation'],
+      ['Status',     'Open to junior positions, expected from 03/2027'],
       ['Documents',  'Full application documents on request'],
     ],
     nowItems: [
@@ -55,10 +55,10 @@ const copy = {
       'Repairing Paperless and re-scanning the document archive',
     ],
     builds: [
-      ['INFRA',  'Proxmox hypervisor, VLANs, zero-trust firewall with OPNsense, IPsec site-to-site (IKEv2).'],
+      ['INFRA',  'Proxmox hypervisor, VLANs, zero-trust firewall with OPNsense, WireGuard remote access.'],
       ['MEDIA',  'Jellyfin media server with *arr automation &mdash; metadata, subtitles (Bazarr), reproducible quality profiles (Recyclarr), hardware transcoding via NVENC.'],
       ['AUTO',   'n8n workflows, local models via Ollama, Claude Code and the Claude API for more complex tasks.'],
-      ['TOOLS',  'My own MCP servers for Claude Code, CLI tools, small dashboards.'],
+      ['TOOLS',  'CLI tools, small dashboards, automation via APIs.'],
     ],
   },
 }[lang];
@@ -83,7 +83,7 @@ const { facts, nowItems, builds } = copy;
                 second apprenticeship: IT specialist for system integration (3rd&nbsp;year, early final
                 exam in winter 2026/27) &mdash; administration and development from one source. Since
                 September 2026, I&rsquo;ve also been studying part-time for the Bachelor Professional in IT,
-                and I&rsquo;m preparing for the Cisco CCNA. What I learn at work, I deepen at home: I build
+                and I&rsquo;ve completed the first module of the Cisco Networking Academy (CCNA1). What I learn at work, I deepen at home: I build
                 and run my own infrastructure &mdash; from VLAN segmentation to my own AI workstation
                 &mdash; and write everything down so others can rebuild it.</>
             : <>Nach abgeschlossener IT-Ausbildung zum Staatlich gepr&uuml;ften Informatiker Multimedia
@@ -91,7 +91,7 @@ const { facts, nowItems, builds } = copy;
                 Fachinformatiker f&uuml;r Systemintegration (3.&nbsp;Lehrjahr, vorgezogene
                 Abschlusspr&uuml;fung im Winter 2026/27) &mdash; Administration und Entwicklung aus einer
                 Hand. Seit September 2026 studiere ich berufsbegleitend f&uuml;r den Bachelor Professional
-                in IT, parallel bereite ich mich auf den Cisco CCNA vor. Was ich im Beruf lerne, vertiefe
+                in IT, und das erste Modul der Cisco Networking Academy (CCNA1) habe ich abgeschlossen. Was ich im Beruf lerne, vertiefe
                 ich zuhause: Ich baue und betreibe eine eigene Infrastruktur &mdash; von der
                 VLAN-Segmentierung bis zum eigenen KI-Arbeitsplatz &mdash; und schreibe dabei alles auf,
                 damit andere es nachbauen k&ouml;nnen.</>}
