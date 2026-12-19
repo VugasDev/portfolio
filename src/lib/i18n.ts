@@ -51,6 +51,8 @@ export const t = {
     chapters: 'Kapitel',
     chapter: 'Kapitel',
     indexSwitch: 'English version',
+    jobNote: 'Ich suche voraussichtlich ab Februar 2027 eine Junior-Stelle in der Systemadministration, am liebsten mit Schwerpunkt Netzwerk und IT-Security.',
+    jobNoteLink: 'Profil und Lebenslauf',
   },
   en: {
     switchLabel: 'Auf Deutsch lesen',
@@ -61,5 +63,7 @@ export const t = {
     chapters: 'Chapters',
     chapter: 'Chapter',
     indexSwitch: 'Deutsche Fassung',
+    jobNote: 'I’m looking for a junior role in system administration from around February 2027, ideally with a focus on networking and IT security.',
+    jobNoteLink: 'Profile and résumé',
   },
 } as const;

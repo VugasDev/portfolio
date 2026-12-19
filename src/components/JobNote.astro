@@ -1,0 +1,14 @@
+---
+import { localePath, t, type Lang } from '../lib/i18n';
+
+// Wer über einen Beitrag oder eine Anleitung kommt, erfährt hier, dass ich eine Stelle suche.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<div class="not-prose mt-16 pt-8 border-t border-(--color-border)" data-job-note>
+  <p class="text-(--color-text-soft) text-[0.95rem] leading-[1.65] max-w-[62ch]" style="font-family: var(--font-sans)">
+    {t[lang].jobNote}
+  </p>
+  <a href={localePath(lang, '/cv')} class="arrow mt-4" style="border-bottom: 0"><span>{t[lang].jobNoteLink}</span><span class="glyph">&rarr;</span></a>
+</div>

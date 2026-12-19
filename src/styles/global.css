@@ -524,6 +524,10 @@
     color: var(--color-text-soft);
   }
   .prose strong, .prose h4, .prose h5, .prose h6 { color: var(--color-text); }
+
+  /* Mermaid: Beschriftungen an Pfeilen deckend hinterlegen, sonst läuft die Linie durch den Text.
+     !important, weil Mermaid seine eigene Regel mit einer ID in jedes Diagramm schreibt. */
+  .prose svg .edgeLabel rect { fill: var(--color-base) !important; opacity: 1 !important; }
 }
 
 /* ------------------------------------------------------------------

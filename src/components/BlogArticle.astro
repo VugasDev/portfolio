@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Toc from './Toc.astro';
+import JobNote from './JobNote.astro';
 import { formatDate, localePath, t, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -74,6 +75,7 @@ const alternates = altHref ? [{ lang, href: selfHref }, { lang: otherLang, href:
       <div class="prose max-w-none">
         <Content />
       </div>
+      <JobNote lang={lang} />
     </article>
 
   </div>

@@ -17,6 +17,9 @@ const navItems = [
   { href: '/cv',       label: 'CV',       num: '06' },
 ].map(item => ({ ...item, href: localePath(lang, item.href) }));
 const home = localePath(lang, '/');
+// Am Handy steht der Lebenslauf direkt in der Leiste, der Rest im Aufklappmenü.
+const cvItem = navItems[navItems.length - 1];
+const menuItems = navItems.slice(0, -1);
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) =>
   currentPath === href || (href !== home && currentPath.startsWith(href + '/'));
@@ -60,16 +63,12 @@ const other = alternates.find(a => a.lang === otherLang);
       ))}
     </ul>
 
-    <ul class="flex md:hidden items-center gap-4" style="font-family: var(--font-display); letter-spacing: 0.08em;">
-      {navItems.slice(1).map(({ href, label }) => (
-        <li>
-          <a href={href} class:list={[
-            'text-[0.66rem] uppercase transition-colors duration-200',
-            isActive(href) ? 'text-(--color-accent)' : 'text-(--color-text-soft)',
-          ]}>{label}</a>
-        </li>
-      ))}
-    </ul>
+    <a href={cvItem.href}
+       class:list={[
+         'md:hidden h-12 inline-flex items-center text-[0.7rem] uppercase transition-colors duration-200',
+         isActive(cvItem.href) ? 'text-(--color-accent)' : 'text-(--color-text-soft)',
+       ]}
+       style="font-family: var(--font-display); letter-spacing: 0.08em;">{lang === 'en' ? 'Résumé' : 'Lebenslauf'}</a>
 
     {other && (
       <a href={other.href} hreflang={otherLang} lang={otherLang} data-nav-lang-switch
@@ -80,6 +79,51 @@ const other = alternates.find(a => a.lang === otherLang);
         {otherLang}
       </a>
     )}
+
+    <details class="nav-menu md:hidden ml-4" data-nav-menu>
+      <summary class="h-12 flex items-center gap-1.5 text-[0.7rem] uppercase text-(--color-text-soft)"
+               style="font-family: var(--font-display); letter-spacing: 0.08em;">
+        {lang === 'en' ? 'Menu' : 'Menü'}
+        <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M1 1l4 4 4-4" />
+        </svg>
+      </summary>
+      <ul class="absolute inset-x-0 top-full max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-y border-(--color-border-strong) bg-(--color-surface)"
+          style="font-family: var(--font-display); letter-spacing: 0.08em; box-shadow: var(--shadow-card);">
+        {menuItems.map(({ href, label }) => (
+          <li class="border-t border-(--color-border) first:border-t-0">
+            <a href={href} class:list={[
+              'block px-5 py-3.5 text-[0.8rem] uppercase',
+              isActive(href) ? 'text-(--color-accent)' : 'text-(--color-text)',
+            ]}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
     </div>
   </div>
 </nav>
+
+<style>
+  .nav-menu > summary { cursor: pointer; list-style: none; }
+  .nav-menu > summary::-webkit-details-marker { display: none; }
+  .nav-menu .chevron { transition: transform 160ms var(--ease-out); }
+  .nav-menu[open] .chevron { transform: rotate(180deg); }
+</style>
+
+<script>
+  // Das Menü klappt ohne JavaScript auf und zu. Das Skript schließt es zusätzlich bei Escape,
+  // beim Tippen daneben und nach der Wahl eines Links.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-nav-menu]');
+  const summary = menu?.querySelector('summary');
+  if (menu && summary) {
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      summary.focus();
+    });
+    document.addEventListener('click', e => {
+      if (menu.open && !summary.contains(e.target as Node)) menu.open = false;
+    });
+  }
+</script>

@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Toc from './Toc.astro';
+import JobNote from './JobNote.astro';
 import { difficultyLabel, localePath, t, type Lang } from '../lib/i18n';
 
 type Guide = CollectionEntry<'guides'> | CollectionEntry<'guidesEn'>;
@@ -102,6 +103,7 @@ const alternates = altHref ? [{ lang, href: selfHref }, { lang: otherLang, href:
            style="font-family: var(--font-sans)">{guide.data.description}</p>
       </header>
       <Content />
+      <JobNote lang={lang} />
     </article>
 
   </div>

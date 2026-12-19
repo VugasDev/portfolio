@@ -31,9 +31,9 @@ test('Projektübersicht rendert alle Projekt-Cards', async ({ page }) => {
   await expect(page.locator('article.card')).toHaveCount(expectedCount);
 });
 
-test('jede Blog-Detailseite rendert', async ({ page }) => {
-  await page.goto('/blog');
-  const hrefs = await page.locator('a[href^="/blog/"]').evaluateAll(els =>
+for (const prefix of ['', '/en']) test(`jede Blog-Detailseite rendert: ${prefix}/blog`, async ({ page }) => {
+  await page.goto(`${prefix}/blog`);
+  const hrefs = await page.locator(`a[href^="${prefix}/blog/"]`).evaluateAll(els =>
     Array.from(new Set(els.map(e => e.getAttribute('href')!))),
   );
   expect(hrefs.length).toBeGreaterThan(0);
@@ -42,12 +42,13 @@ test('jede Blog-Detailseite rendert', async ({ page }) => {
     expect(res?.status(), `Status für ${href}`).toBe(200);
     await expect(page.locator('article'), `article auf ${href}`).toBeVisible();
     await expect(page.locator('h1').first(), `h1 auf ${href}`).toBeVisible();
+    await expect(page.locator(`article [data-job-note] a[href="${prefix}/cv"]`), `Link auf /cv unter ${href}`).toBeVisible();
   }
 });
 
-test('jede Guide-Detailseite rendert', async ({ page }) => {
-  await page.goto('/guides');
-  const hrefs = await page.locator('a[href^="/guides/"]').evaluateAll(els =>
+for (const prefix of ['', '/en']) test(`jede Guide-Detailseite rendert: ${prefix}/guides`, async ({ page }) => {
+  await page.goto(`${prefix}/guides`);
+  const hrefs = await page.locator(`a[href^="${prefix}/guides/"]`).evaluateAll(els =>
     Array.from(new Set(els.map(e => e.getAttribute('href')!))),
   );
   expect(hrefs.length).toBeGreaterThan(0);
@@ -55,6 +56,13 @@ test('jede Guide-Detailseite rendert', async ({ page }) => {
     const res = await page.goto(href);
     expect(res?.status(), `Status für ${href}`).toBe(200);
     await expect(page.locator('h1').first(), `h1 auf ${href}`).toBeVisible();
+    await expect(page.locator(`article [data-job-note] a[href="${prefix}/cv"]`), `Link auf /cv unter ${href}`).toBeVisible();
+  }
+});
+
+test('zurückgezogene Seiten sind nicht mehr im Build', async ({ request }) => {
+  for (const prefix of ['', '/en']) for (const path of ['/projects/mediastack', '/projects/mcp-proxmox', '/guides/servarr-suite', '/blog/servarr-setup']) {
+    expect((await request.get(`${prefix}${path}`)).status(), `${prefix}${path}`).toBe(404);
   }
 });
 
