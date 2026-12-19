@@ -1,6 +1,6 @@
 ---
 title: A Paperless Office with RAG — Paperless-ngx That Talks Back
-description: Making documents searchable with OCR is a solved problem. It gets interesting when you can question them with a local RAG chatbot and let an LLM assign the metadata.
+description: Making documents searchable with OCR is a solved problem. It gets interesting when you can question them with a RAG chatbot and let an LLM assign the metadata.
 date: 2026-05-26
 tags:
   - paperless
@@ -42,6 +42,9 @@ Scan ──▶ Paperless (OCR) ──▶ full text
                        back via the Paperless API
 ```
 
+> **Update, December 2026:** The metadata no longer comes from a local model but from Mistral's API.
+> More on that in the pitfalls below.
+
 ## Step 3: RAG — talking to the documents
 
 The real leap came with a **vector database (Qdrant)**. Each document's OCR text is split into
@@ -63,8 +66,14 @@ got the information from. Exactly this traceability makes the difference between
 - **Privacy as a design principle.** The entire path — OCR, embeddings, LLM — stays local.
   With private mail that's not a nice-to-have, it's the whole reason to self-host it.
 
+> **Update, December 2026:** "The entire path stays local" was only true for the OCR and, at first, for
+> the metadata. Embeddings and chat run through Mistral's API, and by now the metadata does too. So the
+> recognised text does go to a cloud provider. Its use for training has been switched off there since
+> September 2026. If you don't want to hand anything over, you need local models, for example
+> via Ollama.
+
 ## Conclusion
 
 Paperless makes documents searchable; RAG makes them *conversational*. The combination of OCR,
-a local LLM for the metadata and a vector database for the questions turns a passive archive
-into something that actually answers — without a single document leaving the house.
+an LLM for the metadata and a vector database for the questions turns a passive archive into
+something that actually answers.

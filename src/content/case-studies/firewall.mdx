@@ -1,5 +1,5 @@
 ---
-title: "Zero-Trust Firewall"
+title: "Firewall mit Netztrennung"
 description: "Default-Deny-Segmentierung über OPNsense: VLAN-isolierte Zonen, DNS-Hijack-Schutz per DNAT und ein API-gestütztes Audit, das im Live-Paketfilter gegengeprüft wurde."
 status: "aktiv"
 tags: ["opnsense", "security", "firewall", "dns"]
@@ -13,18 +13,23 @@ draft: false
 Nach der VLAN-Segmentierung war das Netz zwar in Zonen geteilt, aber noch nicht
 abgesichert: implizite „alle reden mit allen"-Pfade, DNS-Anfragen, die am eigenen
 Resolver vorbeiliefen (Smart-TVs mit hartkodiertem `8.8.8.8`), und eine Doku, die mit
-der Realität auseinanderlief. Ziel: echtes Default-Deny — jede erlaubte Verbindung ist
-eine explizite, dokumentierte Regel — plus ein DNS-Hijack-Schutz, der sich nicht umgehen
-lässt. Und regelmäßige Audits, die das auch beweisen.
+der Realität auseinanderlief. Ziel: echtes Default-Deny für IPv4 — jede erlaubte
+Verbindung ist eine explizite, dokumentierte Regel — plus eine Umleitung, die klassische
+DNS-Anfragen auf den eigenen Resolver lenkt. Und regelmäßige Audits, die das auch prüfen.
 
 ## Architektur
 
-Rund 70 Filter-Regeln auf der OPNsense setzen Default-Deny zwischen den Zonen durch:
-IoT erreicht kein RFC1918-Netz, Gäste sehen nur das Internet, die DMZ ist proaktiv
-isoliert. DNAT-Redirects fangen jedes ausgehende `:53`-Paket ab und lenken es transparent
-auf den AdGuard-Resolver — egal, welchen DNS-Server ein Gerät eingestellt hat. Kea
-verteilt per DHCP die jeweilige VLAN-Gateway-IP als Resolver, sodass der Redirect direkt
-an der Firewall greift.
+Die Filter-Regeln auf der OPNsense setzen für IPv4 Default-Deny zwischen den Zonen durch:
+IoT erreicht private Netze nur über einzelne, dokumentierte Ausnahmen, Gäste sehen nur das
+Internet, die DMZ ist proaktiv isoliert. Seit Dezember 2026 sind IoT, Gäste und DMZ auch
+über IPv6 von den internen Netzen getrennt.
+
+DNAT-Redirects fangen klassische DNS-Anfragen über IPv4 (Port 53) ab und lenken sie
+transparent auf den AdGuard-Resolver — egal, welchen DNS-Server ein Gerät eingestellt hat.
+DNS über HTTPS oder TLS erfasst das nicht. Kea verteilt per DHCP die jeweilige
+VLAN-Gateway-IP als Resolver, sodass der Redirect direkt an der Firewall greift. Weil die
+Umleitung vor den Filterregeln kommt und der Resolver in einem privaten Netz liegt, muss
+die DNS-Erlaubnis vor der Sperre für private Netze stehen.
 
 ```mermaid
 flowchart LR
@@ -38,7 +43,7 @@ flowchart LR
 
 ## Stack
 
-OPNsense mit pf als Paketfilter, vollständig über die REST-API administrier- und
+OPNsense mit pf als Paketfilter, Filterregeln über die REST-API administrier- und
 auditierbar (`searchRule`, `getRule`, Config-XML). Verifikation im Live-Kernel per
 `pfctl -vvsr` (Regeln samt Trefferzählern), `pfctl -sn` (NAT/Redirects) und `pfctl -ss`
 (State-Table). AdGuard Home als zentraler Resolver, Kea DHCP je VLAN.
@@ -47,15 +52,20 @@ auditierbar (`searchRule`, `getRule`, Config-XML). Verifikation im Live-Kernel p
 
 - **Einer einzelnen API-Sicht nie blind vertrauen:** `searchRule` zeigte für die
   DNAT-Regeln `destination_port: null` — sah aus wie ein Totalausfall des
-  DNS-Hijack-Schutzes. Erst `getRule` und das rohe Config-XML zeigten: alles aktiv und
-  korrekt. Verschiedene Endpoints liefern verschiedene Teilwahrheiten.
+  DNS-Hijack-Schutzes. Erst `getRule` und das rohe Config-XML zeigten: Die Umleitung war
+  aktiv und korrekt. Verschiedene Endpoints liefern verschiedene Teilwahrheiten.
 - **Regelnamen sind Absichtserklärungen, kein Beweis:** Die explizite
-  DNS-Erlaubnis-Regel ließ laut Trefferzähler null Pakete durch — das System
-  funktionierte trotzdem, weil der DHCP-verteilte Gateway-DNS-Pfad den DNAT-Redirect
-  nutzt. Ohne `pfctl` und Trefferzähler hätte ich „repariert", was nicht kaputt war.
-- **Audits finden echte Fehler:** Vier tote bzw. redundante Regeln entfernt — darunter
-  zwei `any:53`-Erlaubnisse, die den Hijack-Block in der Eval-Reihenfolge aushebelten.
-  Erst danach war der Schutz ein echter Enforcer statt Dekoration.
+  DNS-Erlaubnis-Regel im IoT-Netz ließ laut Trefferzähler null Pakete durch. Im Audit vom
+  Juni 2026 habe ich das für harmlos gehalten, und das war falsch: Die Sperre für private
+  Netze stand vor der Erlaubnis und verwarf die umgeleiteten Anfragen. Im August zählte
+  die Sperre 3.645 Pakete, die Erlaubnis null, und beim Resolver kam aus dem IoT-Netz
+  keine Anfrage an. Seitdem steht die Erlaubnis vor der Sperre. Dieselbe falsche Reihenfolge
+  stand auch im Gästenetz, dort ist sie seit Dezember 2026 korrigiert. Ein Zähler auf null braucht
+  eine Erklärung, die nachgemessen ist.
+- **Audits finden echte Fehler, aber nicht alle:** Vier tote bzw. redundante Regeln
+  entfernt — darunter zwei `any:53`-Erlaubnisse, die den Hijack-Block in der
+  Eval-Reihenfolge aushebelten. Der Schutz selbst ist die Umleitung. Die Sperre dahinter
+  greift nur, falls die Umleitung ausfällt.
 - **Jede Änderung gegenverifizieren:** Backup vorher, Änderung über die API, danach
   Kontrolle im Live-pf-Kernel. Die GUI ist eine kuratierte Sicht — der Paketfilter ist
   die einzige Quelle der Wahrheit.

@@ -1,6 +1,6 @@
 ---
 title: A Firewall Audit via API — When the GUI Lies and pfctl Tells the Truth
-description: A complete audit of my OPNsense zero-trust rules via the API. How a supposedly critical DNS bug turned out to be a display artifact — and why you always have to cross-check firewall rules in the live kernel.
+description: A complete audit of my OPNsense rules via the API. How a supposedly critical DNS bug turned out to be a display artifact, why you always have to cross-check firewall rules in the live kernel, and which real DNS fault I missed along the way.
 date: 2026-06-04
 tags:
   - opnsense
@@ -12,7 +12,7 @@ draft: false
 ---
 
 In the post about the [network upgrade](/en/blog/netzwerk-upgrade), I teased it: the VLAN
-segmentation turned into a real zero-trust firewall with default deny and a DNS hijack block. A
+segmentation turned into a firewall with default deny for IPv4 and a DNS hijack block. A
 few weeks later, I wanted to know whether everything still works as intended — and ran a
 complete audit of my OPNsense, with an AI as my assistant at the terminal. Via the API, not the
 GUI. The result was more instructive than expected.
@@ -86,11 +86,20 @@ transparently steers the `:53` packet to AdGuard. That's why the explicit allow 
 effectively never match, and the system works anyway.
 
 The 122 blocked packets? Not DNS, but correctly isolated IoT broadcasts and cross-VLAN attempts
-by a smart home device. Exactly what zero trust is supposed to filter out.
+by a smart home device. Exactly what the segmentation is supposed to filter out.
 
 **Lesson 2:** A rule can have the right effect, but for a completely different reason than its
 name suggests. Without looking at the state table and the hit counters, I'd never have
 understood that — and in the worst case "fixed" something that wasn't broken.
+
+> **Update, December 2026:** I was wrong here. Zero hits on the DNS allow rule in the IoT network
+> weren't harmless, they were the sign of a fault. The firewall first rewrites the destination of the
+> queries to the internal resolver, and the block for private addresses came before the allow rule.
+> By August, the block had counted 3,645 packets, the allow rule zero, and not a single query from
+> the IoT network reached the resolver. My audit had missed that. It also means I have no proof that
+> there was no DNS among the 122 packets above. Since August, the allow rule has come before the
+> block. The guest network had the same wrong order, which I corrected in December. My rule since then: a
+> counter at zero needs an explanation backed by a measurement.
 
 ## What actually got improved
 
@@ -99,6 +108,11 @@ After all the detective work, real, clean changes remained:
 - **Removed four dead/redundant rules** — including two that allowed DNS to `any:53` and
   thereby (coming before the hijack block in evaluation order) undermined the actual
   protection. Now the DNS hijack block is a _real_ enforcer, not just decoration.
+
+  > **Update, December 2026:** The "real enforcer" part is wrong. The protection is the redirect. The
+  > block behind it only takes effect if the redirect fails. Neither of them covers DNS over HTTPS or
+  > TLS.
+
 - **Tightened DMZ isolation:** the (still empty) DMZ VLAN had no RFC1918 blocks. Added them
   proactively, so a future host there is isolated from day one.
 - **Documented everything** — including the gateway DNS path, so I don't trip over the same
@@ -116,3 +130,6 @@ terminal speeds up an audit like this enormously — as long as I verify each of
 empirically myself instead of believing the first impression. Exactly this moment of
 "🔴 critical → just a display artifact after all" taught me more about my own network than any
 green status page.
+
+> **Update, December 2026:** The hit counters didn't lie, I misread them. I missed a real fault with
+> the DNS allow rule in this audit, see the update in the section on the rule-order puzzle.

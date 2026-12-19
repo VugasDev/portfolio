@@ -31,6 +31,9 @@ gesetzt. Der Provider-Router läuft seitdem nur noch als reines Modem (Bridge-na
 Übergangsphase). Dahinter hängt ein VLAN-fähiger Switch und ein Access Point, der die WLAN-SSIDs
 auf VLANs mappt.
 
+> **Nachtrag, Dezember 2026:** Die Sophos-Appliance ist seit dem 21. Oktober 2026 abgelöst. OPNsense
+> läuft jetzt auf anderer Hardware, das Regelwerk habe ich beim Umzug unverändert übernommen.
+
 | VLAN | Name   | Zweck                              |
 |------|--------|------------------------------------|
 | 1    | MGMT   | OPNsense, Switch, Proxmox-Host     |
@@ -67,6 +70,10 @@ umstellen: IoT sieht das Server-Netz nicht mehr, Gäste sehen gar nichts außer 
 jede Inter-VLAN-Verbindung ist jetzt eine explizite, dokumentierte Regel statt eines impliziten
 „alle reden mit allen".
 
-Wie aus der Segmentierung eine echte Zero-Trust-Firewall wurde — also Default-Deny, DNS-Hijack-Block
-und Reverse-Proxy-Zwang — ist ein eigener Guide wert. Der Umzug selbst war jedenfalls die
+> **Nachtrag, Dezember 2026:** Das galt nur für IPv4, und auch dort erreicht das IoT-Netz einzelne
+> freigegebene Dienste im Server-Netz. Seit dem 12. Dezember 2026 sind IoT, Gäste und DMZ auch über
+> IPv6 von den internen Netzen getrennt.
+
+Wie aus der Segmentierung eine Firewall mit Default-Deny, DNS-Umleitung und zentralem Reverse-Proxy
+wurde, ist ein eigener Guide wert. Der Umzug selbst war jedenfalls die
 Voraussetzung für alles, was danach kam.

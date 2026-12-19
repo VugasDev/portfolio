@@ -13,7 +13,7 @@ draft: false
 ---
 
 > **Hinweis:** Diese Anleitung behandelt ausschließlich Aufbau und Automatisierung eines
-> Medienservers für selbst erstellte oder rechtmäßig erworbene Inhalte (eigene Disc-Rips,
+> Medienservers für selbst erstellte oder rechtmäßig erworbene Inhalte (eigene Medien,
 > Eigenproduktionen, lizenzierte Downloads) — Installation, Reverse-Proxy, Qualitätsprofile,
 > Untertitel, Transcoding und Hardening. Die Beschaffung von Inhalten ist nicht Gegenstand
 > der Anleitung.
@@ -83,9 +83,22 @@ services:
   # radarr, prowlarr, bazarr, sabnzbd analog ...
 ```
 
-> **Hardlink-Regel:** Download-Verzeichnis und Medienbibliothek müssen unter **einem** gemeinsamen
-> Volume liegen (z. B. `/srv/media/downloads` und `/srv/media/library`). Nur dann kann Sonarr/Radarr
-> per Hardlink importieren statt zu kopieren — das spart Platz und ist sofort fertig.
+> **Hardlink-Regel:** Download-Verzeichnis und Medienbibliothek müssen auf **einem** Dateisystem
+> liegen und im Container über **einen** gemeinsamen Mount erreichbar sein (z. B. `/srv/media` mit
+> `downloads` und `library` darunter). Nur dann kann Sonarr/Radarr per Hardlink importieren statt zu
+> kopieren — das spart Platz und ist sofort fertig. Zwei einzelne Mounts reichen nicht, auch wenn sie
+> auf dieselbe Platte zeigen. Bei ZFS ist jedes Dataset ein eigenes Dateisystem, derselbe Pool genügt
+> also nicht.
+
+Prüf das nach dem ersten Import nach, solange der Download noch daliegt. Bei mir haben Sonarr und
+Radarr kopiert, obwohl beide Ordner auf demselben ZFS-Pool liegen.
+
+```bash
+stat -c '%h %n' /srv/media/library/<datei>
+```
+
+Die Zahl vorn ist die Linkzahl: 2 oder mehr heißt Hardlink, 1 heißt Kopie. Ist der Download schon
+verschoben oder gelöscht, sagt eine 1 nichts mehr aus.
 
 ## 2. Prowlarr als Single Source of Truth
 

@@ -1,6 +1,6 @@
 ---
 title: AdGuard Home als netzweiter DNS-Filter
-description: Werbung und Tracker netzweit blocken, interne Domains auflösen und DNS-Umgehung verhindern — AdGuard Home als zentraler Resolver im Homelab.
+description: Werbung und Tracker netzweit blocken, interne Domains auflösen und hartcodierte DNS-Server umleiten — AdGuard Home als zentraler Resolver im Homelab.
 date: 2026-06-03
 difficulty: Einsteiger
 tags:
@@ -13,12 +13,12 @@ order: null
 draft: false
 ---
 
-> **Hinweis:** IP-Adressen sind Beispielwerte. Plane einen Fallback ein (zweiter Resolver oder
-> kurze TTL), bevor du dein ganzes Netz auf einen einzigen DNS-Server umstellst — fällt der aus,
+> **Hinweis:** IP-Adressen sind Beispielwerte. Plane einen Fallback ein (einen zweiten
+> Resolver), bevor du dein ganzes Netz auf einen einzigen DNS-Server umstellst — fällt der aus,
 > fällt sonst das halbe Internet gefühlt mit aus.
 
 **AdGuard Home** ist ein selbst gehosteter DNS-Resolver mit Filterlisten: Er blockt Werbung und
-Tracker für *alle* Geräte im Netz — auch die, auf denen man keinen Adblocker installieren kann
+Tracker für *alle* Geräte, die ihn als DNS-Server nutzen — auch die, auf denen man keinen Adblocker installieren kann
 (Smart-TV, Konsole, IoT). Dieser Guide zeigt das Setup als zentraler Resolver.
 
 ## 1. Installation
@@ -62,16 +62,22 @@ vault.lab.example.com      →   10.0.10.30
 So erreichst du deine Dienste intern über sprechende Namen, während externe Anfragen ganz normal
 nach draußen aufgelöst werden — das ist **Split-DNS**.
 
-## 4. DNS-Umgehung verhindern
+## 4. Hartcodierte DNS-Server umleiten
 
 Viele Geräte (vor allem IoT) bringen **hartcodierte** DNS-Server mit und ignorieren deine
-DHCP-Vorgabe — und damit deine Filter. Das schließt du auf der Firewall (siehe den
-[Zero-Trust-Guide](/guides/vlan-zero-trust-opnsense)):
+DHCP-Vorgabe — und damit deine Filter. Klassische DNS-Anfragen über IPv4 fängst du auf der Firewall ab (siehe den
+[VLAN-Guide](/guides/vlan-zero-trust-opnsense)):
 
-1. **Block:** alle DNS-Anfragen (Port 53) an *fremde* Server verbieten.
-2. **Redirect (DNAT):** Port 53 transparent auf deine AdGuard-IP umbiegen.
+1. **Redirect (DNAT):** Port 53 transparent auf deine AdGuard-IP umbiegen.
+2. **Erlaubnis:** Port 53 zur AdGuard-IP erlauben. Diese Regel muss **vor** der Sperre für private
+   Netze stehen: Die Umleitung greift vor den Filterregeln, und AdGuard hat selbst eine private
+   Adresse. Steht die Sperre davor, kommt beim Resolver keine Anfrage an.
+3. **Block:** DNS-Anfragen (Port 53) an *fremde* Server verbieten. Das greift nur, falls die
+   Umleitung ausfällt.
 
-Damit läuft jede Namensauflösung im Netz garantiert über AdGuard — egal, was das Gerät einträgt.
+Damit landen klassische DNS-Anfragen bei AdGuard, auch wenn im Gerät ein anderer Server eingetragen
+ist. Verschlüsseltes DNS (DoH, DoT) erfasst das nicht: Wer es im Browser oder auf dem Handy nutzt,
+kommt am Filter vorbei.
 
 ## 5. Sinnvolle Filterlisten
 
@@ -89,5 +95,6 @@ Treffer zu produzieren. Bewährt:
 ## Fazit
 
 AdGuard Home ist eines der dankbarsten Homelab-Projekte: in einer halben Stunde aufgesetzt, sofort
-spürbar (weniger Werbung auf *jedem* Gerät) und die Grundlage für sauberes Split-DNS. In Kombination
-mit dem DNS-Zwang auf der Firewall wird daraus ein Filter, den kein Gerät im Netz umgehen kann.
+spürbar (weniger Werbung, auch auf Geräten ohne Adblocker) und die Grundlage für sauberes Split-DNS. In Kombination
+mit der Umleitung auf der Firewall erfasst der Filter auch Geräte mit hartcodiertem DNS-Server.
+Verschlüsseltes DNS bleibt außen vor.

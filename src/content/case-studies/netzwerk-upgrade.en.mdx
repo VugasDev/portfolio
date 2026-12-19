@@ -1,9 +1,9 @@
 ---
 title: "Network Upgrade"
-description: "Migration from the ISP's flat network to VLAN segmentation: OPNsense on my own hardware, six tagged zones, router on a stick — and the pitfalls along the way."
+description: "Migration from the ISP's flat network to VLAN segmentation: OPNsense on my own hardware, six zones, router on a stick — and the pitfalls along the way."
 status: "in Arbeit"
 tags: ["opnsense", "vlan", "networking"]
-stack: ["OPNsense", "Sophos appliance", "VLAN (802.1Q)", "Proxmox", "Kea DHCP", "Managed switch"]
+stack: ["OPNsense", "Sophos appliance (until 10/2026)", "VLAN (802.1Q)", "Proxmox", "Kea DHCP", "Managed switch"]
 screenshots: []
 draft: false
 ---
@@ -18,9 +18,10 @@ documented and reproduced.
 
 ## Architecture
 
-A Sophos appliance flashed with OPNsense replaces the ISP box as router and firewall; the box
-now only runs as a modem. Behind it, a VLAN-capable switch distributes six zones, an access
-point maps Wi-Fi SSIDs to VLANs, and the Proxmox host hangs off a trunk port — every VM and
+A Sophos appliance flashed with OPNsense replaced the ISP box as router and firewall; since
+then, the box has only run as a modem. Since October 2026, OPNsense has been running on different
+hardware, and I carried the ruleset over unchanged. Behind it, a VLAN-capable switch distributes
+six zones, an access point assigns Wi-Fi devices to their VLANs, and the Proxmox host hangs off a trunk port — every VM and
 every LXC gets its segment via a VLAN tag on the virtual bridge port, without any additional
 physical NICs.
 
@@ -29,7 +30,7 @@ flowchart TB
   WAN["Internet"] --> MODEM["ISP box (modem only)"]
   MODEM --> FW["OPNsense (router on a stick)"]
   FW -->|Trunk 802.1Q| SW["Managed switch"]
-  SW --> AP["Access point (one SSID per VLAN)"]
+  SW --> AP["Access point (Wi-Fi)"]
   SW -->|Trunk| PVE["Proxmox host"]
   PVE --> SRV["VLAN 10 SRV — VMs & LXC"]
   AP --> CLIENT["VLAN 20 CLIENT"]
@@ -38,13 +39,13 @@ flowchart TB
 ```
 
 The zones: MGMT (OPNsense, switch, Proxmox host), SRV (servers & VMs), CLIENT (work PCs),
-IOT (smart home and everything untrusted), GUEST (fully isolated) and DMZ (services exposed
-to the outside).
+IOT (smart home and everything untrusted), GUEST (fully isolated) and DMZ (intended for
+services exposed to the outside).
 
 ## Stack
 
-OPNsense on a reflashed Sophos appliance as the central firewall, 802.1Q VLANs via a managed
-switch, Kea as the DHCP server per VLAN, Proxmox with a VLAN-aware bridge on the trunk port.
+OPNsense as the central firewall (on a reflashed Sophos appliance until October 2026),
+802.1Q VLANs via a managed switch, Kea as the DHCP server per VLAN, Proxmox with a VLAN-aware bridge on the trunk port.
 The inventory of the old port forwards was API-based — an AI assistant read out the current
 state of the rules and sped up the documentation considerably.
 
@@ -58,5 +59,5 @@ state of the rules and sped up the documentation considerably.
   parallel, there were sporadic duplicate IPs. It only became stable once the box really was
   just a modem.
 - **Segmentation is the foundation, not the goal:** only with the VLANs in place could I
-  switch to default deny step by step — IoT no longer sees the server network, guests only
-  see the internet, and every inter-VLAN connection is an explicit, documented rule.
+  switch to default deny step by step — IoT only reaches a few explicitly allowed services in the server network, guests only
+  see the internet, and every inter-VLAN connection over IPv4 is an explicit, documented rule.

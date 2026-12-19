@@ -89,7 +89,7 @@ Mit enrolltem Schlüssel lud das Modul sofort. Danach ging es zügig:
 - **LXC-Passthrough:** Vier `lxc.mount.entry`-Zeilen für die NVIDIA-Devices in der
   Container-Config.
 - **Container Toolkit im LXC:** Wichtigste Einstellung: `no-cgroups = true` — im
-  unprivilegierten LXC verwaltet der Host die Device-Cgroups, nicht die
+  LXC verwaltet der Host die Device-Cgroups, nicht die
   Container-Runtime. Ohne das Flag startet kein einziger GPU-Container.
 - **Jellyfin:** NVENC aktiviert, Hardware-Decode für H.264, HEVC, MPEG2, VC1, VP8 und
   VP9 (inklusive 10-bit), HEVC-Encode an, CUDA-Tonemapping für HDR-Material. AV1

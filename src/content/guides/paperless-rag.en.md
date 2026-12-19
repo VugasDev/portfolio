@@ -1,6 +1,6 @@
 ---
 title: Paperless-ngx with a RAG Chatbot
-description: Set up paperless document management — OCR with Paperless-ngx, AI-assisted metadata and a local RAG chatbot via Qdrant that answers questions about your documents.
+description: Set up paperless document management — OCR with Paperless-ngx, AI-assisted metadata and a RAG chatbot via Qdrant that answers questions about your documents. Can run fully locally; my own setup uses Mistral's API.
 date: 2026-06-03
 difficulty: Fortgeschritten
 tags:
@@ -14,12 +14,15 @@ order: null
 draft: false
 ---
 
-> **Note:** The entire path described here — OCR, embeddings, LLM — stays **local**. With private
-> mail (contracts, invoices, letters from authorities), that's not a nice-to-have, it's the
-> reason to self-host it in the first place.
+> **Note:** The path described here (OCR, embeddings, LLM) can run entirely **locally**, with the models
+> served by Ollama, for example. In my own setup, only the OCR and the search index are local.
+> Embeddings, chat and by now the metadata too run through Mistral's API, so the recognised text does go
+> to a cloud provider. Its use for training has been switched off there since September 2026. If you
+> don't want to hand over private mail (contracts, invoices, letters from authorities) at all, you need
+> local models for embeddings, chat and metadata.
 
 The goal of this guide: make documents not just searchable, but *answerable*. In three stages —
-from OCR to automatic metadata to a local **RAG chatbot**.
+from OCR to automatic metadata to a **RAG chatbot**.
 
 ## Stage 1: Paperless-ngx + OCR
 
@@ -63,7 +66,8 @@ for doc in docs:
     api.patch(f"/api/documents/{doc['id']}/", json=meta)
 ```
 
-The LLM runs locally (e.g. via Ollama) — no document leaves the house.
+If the LLM runs locally (e.g. via Ollama), no document leaves the house in this step. In my setup, a
+Mistral model now does this job, so the OCR text goes to their API.
 
 ## Stage 3: RAG with Qdrant
 
@@ -100,4 +104,4 @@ reference** makes the difference between "nice" and "trustworthy".
 
 Paperless makes documents searchable, the LLM assigns the metadata, and Qdrant makes the filing
 cabinet conversational. Three manageable building blocks — and in the end your archive answers
-questions without a single document leaving the house.
+questions. Only if all the models run locally as well does no document leave the house.

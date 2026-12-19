@@ -1,6 +1,6 @@
 ---
 title: Papierloses Büro mit RAG — Paperless-ngx, das mit mir spricht
-description: Dokumente per OCR durchsuchbar machen ist gelöst. Spannend wird es, wenn man sie mit einem lokalen RAG-Chatbot befragen und die Metadaten von einem LLM vergeben lassen kann.
+description: Dokumente per OCR durchsuchbar machen ist gelöst. Spannend wird es, wenn man sie mit einem RAG-Chatbot befragen und die Metadaten von einem LLM vergeben lassen kann.
 date: 2026-05-26
 tags:
   - paperless
@@ -42,6 +42,9 @@ Scan ──▶ Paperless (OCR) ──▶ Volltext
                        zurück über die Paperless-API
 ```
 
+> **Nachtrag, Dezember 2026:** Die Metadaten kommen inzwischen nicht mehr von einem lokalen Modell,
+> sondern über die API von Mistral. Mehr dazu unten bei den Stolpersteinen.
+
 ## Schritt 3: RAG — mit den Dokumenten reden
 
 Der eigentliche Sprung kam mit einer **Vektordatenbank (Qdrant)**. Der OCR-Text jedes Dokuments
@@ -63,8 +66,14 @@ zwischen „nett" und „vertraue ich".
 - **Datenschutz als Design-Prinzip.** Der gesamte Pfad — OCR, Embeddings, LLM — bleibt lokal. Das
   ist bei privater Post kein Nice-to-have, sondern der ganze Grund, es selbst zu hosten.
 
+> **Nachtrag, Dezember 2026:** „Der gesamte Pfad bleibt lokal“ stimmte nur für die Texterkennung und
+> anfangs für die Metadaten. Embeddings und Chat laufen über die API von Mistral, inzwischen auch die
+> Metadaten. Der erkannte Text geht also an einen Cloud-Anbieter. Die Nutzung für das Training ist dort
+> seit September 2026 abgeschaltet. Wer nichts weitergeben will, braucht lokale Modelle, zum Beispiel
+> über Ollama.
+
 ## Fazit
 
 Paperless macht Dokumente durchsuchbar; RAG macht sie *gesprächsfähig*. Die Kombination aus OCR,
-lokalem LLM für die Metadaten und einer Vektordatenbank für die Fragen verwandelt ein passives
-Archiv in etwas, das tatsächlich antwortet — ohne dass ein einziges Dokument das Haus verlässt.
+einem LLM für die Metadaten und einer Vektordatenbank für die Fragen verwandelt ein passives
+Archiv in etwas, das tatsächlich antwortet.

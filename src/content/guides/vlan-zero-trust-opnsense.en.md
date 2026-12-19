@@ -1,6 +1,6 @@
 ---
-title: VLAN Segmentation & Zero Trust with OPNsense
-description: From a flat network to segmented VLANs with a default-deny firewall — interfaces, rules, enforced DNS and reverse proxy routing on OPNsense.
+title: VLAN segmentation and default deny with OPNsense
+description: From a flat network to segmented VLANs with a default-deny firewall — interfaces, rules, DNS redirection and reverse proxy routing on OPNsense.
 date: 2026-06-03
 difficulty: Fortgeschritten
 tags:
@@ -20,7 +20,7 @@ draft: false
 
 A flat network in which the smart TV sits in the same segment as the hypervisor is convenient —
 and a security problem. This guide shows how to split your network into VLANs on **OPNsense** and
-move step by step to **zero trust** (default deny).
+move step by step to **default deny**.
 
 ## Target picture
 
@@ -34,7 +34,7 @@ move step by step to **zero trust** (default deny).
 
 ## 1. Creating VLAN interfaces
 
-Under *Interfaces → Other Types → VLAN*, create one VLAN per segment on your physical LAN
+Under *Interfaces → Devices → VLAN*, create one VLAN per segment on your physical LAN
 interface (e.g. `igb0`) — the VLAN ID is the tag used on the switch trunk. Then, under
 *Interfaces → Assignments*, assign each VLAN as its own interface (opt1, opt2 …), enable it and
 give it a static gateway IP (e.g. `10.0.10.1` for SRV).
@@ -44,7 +44,7 @@ access ports in their respective VLAN, and the hypervisor port is a trunk so VMs
 
 ## 2. DHCP per VLAN
 
-A separate DHCP range per interface (*Services → DHCPv4*). Important: **turn off** the DHCP
+A separate DHCP range per interface (*Services → Kea DHCP*). Important: **turn off** the DHCP
 server on the old ISP router, otherwise two servers hand out leases in parallel and you end up
 chasing sporadic duplicate IPs.
 
@@ -70,19 +70,29 @@ PASS   CLIENT-net → !RFC1918                           # internet
 IOT and GUEST get **no** inter-VLAN allow — only DNS and (for IOT) tightly limited internet.
 GUEST sees only the internet, nothing else.
 
-## 4. Enforcing DNS (anti-hijack)
+All rules in this guide apply to IPv4. If your network also has IPv6, it needs its own rules, because
+a block for RFC1918 addresses has no effect there.
+
+## 4. Redirecting DNS to your own resolver
 
 Devices — IoT in particular — like to bring hard-coded DNS servers (8.8.8.8 &amp; co.) and bypass
-your filtering that way. Two rules close the gap:
+your filtering that way. For classic DNS (port 53), a redirect catches this:
 
 ```
-BLOCK  VLAN-net → !DNS-server : 53           # block everything except your own resolver
-NAT    VLAN-net → any : 53  ⇒  DNS-server    # port forward (DNAT) to redirect hard-coded queries
+NAT    VLAN-net → any : 53  ⇒  DNS-server    # port forward (DNAT), applied before the filter rules
+PASS   VLAN-net → DNS-server : 53            # has to come before the RFC1918 block
+BLOCK  VLAN-net → RFC1918
+BLOCK  VLAN-net → !DNS-server : 53           # before the internet rule, only in case the redirect fails
 ```
 
-The first rule forbids foreign DNS servers, the second (a port forward) transparently redirects
-hard-coded queries to your own resolver. That way, *every* name resolution goes through your
-filter — no matter what the device has configured.
+The protection is the redirect (a port forward): it transparently sends hard-coded queries to your
+own resolver. The block for foreign DNS servers behind it only kicks in if the redirect fails.
+
+Mind the order: by the time the filter rules are evaluated, the packet's destination is already your
+resolver, and that has a private address. If the RFC1918 block comes before the DNS allow rule, the
+firewall drops the redirected queries.
+
+Encrypted DNS (DoH, DoT) is not covered. A device that uses it still gets past your filter.
 
 ## 5. Central routing via a reverse proxy
 
@@ -92,19 +102,21 @@ internally. That drastically reduces the number of firewall rules and gives you 
 entry and exit point for web services.
 
 ```
-PASS   all VLANs → ReverseProxy:443   (tcp)
+PASS   VLAN-net → ReverseProxy:443   (tcp)   # not for IOT and GUEST
 ```
 
 ## 6. Switching over safely without locking yourself out
 
 - Work via **console access** (or an interface you aren't currently reconfiguring).
-- Use *Apply* with the **rollback function** — OPNsense can revert changes after a timeout.
+- Back up the configuration first and keep console access ready: the console menu lets you restore an
+  earlier configuration. I don't rely on an automatic revert, because my OPNsense 26.7 no longer
+  offers one for filter rules.
 - Switch **one** VLAN at a time to default deny and test each flow deliberately.
 - Keep a short log: every allow rule with a note on *why* it exists. Your future self will thank
   you.
 
 ## Conclusion
 
-Zero trust in the homelab isn't a switch, it's a mindset: every connection is forbidden until you
-deliberately allow it. With clean VLANs, enforced DNS and a central reverse proxy, you get a
+Default deny in the homelab isn't a switch, it's a mindset: every connection is forbidden until you
+deliberately allow it. With clean VLANs, redirected DNS and a central reverse proxy, you get a
 network you can document, audit and connect to the internet with a clear conscience.

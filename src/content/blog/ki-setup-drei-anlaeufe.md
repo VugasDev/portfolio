@@ -63,7 +63,7 @@ flowchart TD
 ### Das Hardware-Problem: kein Rechenzentrum, sondern ein Homelab
 
 Der entscheidende Unterschied zu Mario: Er hat ein Unternehmen im Rücken und kann sich
-eigene KI-Server hinstellen. Ich habe einen **kleinen Server ohne Grafikkarte** und einen
+eigene KI-Server hinstellen. Ich habe einen **kleinen Server ohne KI-taugliche Grafikkarte** und einen
 **Desktop-PC mit einer Gaming-GPU (RTX 4070, 12 GB)**, mit der sich lokale Modelle
 zumindest etwas betreiben lassen.
 
@@ -230,8 +230,8 @@ Die Lösung bestand aus drei Teilen:
 ### Der Vault arbeitet mit
 
 Mit einer stabilen Basis ließ sich der Obsidian-Vault endlich als echtes Arbeitsgedächtnis
-nutzen. Er ist nach Lebensbereichen sortiert (Ausbildung, Bachelor, Arbeit, Privat,
-Homelab), jedes Fach hat einen festen Aufbau, und aus meinen groben Mitschriften entstehen
+nutzen. Er ist nach Lebensbereichen sortiert (Ausbildung, Bachelor Professional,
+Arbeit, Privat, Homelab), jedes Fach hat einen festen Aufbau, und aus meinen groben Mitschriften entstehen
 aufbereitete Lernnotizen.
 
 Seit dem 1. Oktober läuft jeden Morgen um fünf eine **Routine**: Ein Snapshot wird

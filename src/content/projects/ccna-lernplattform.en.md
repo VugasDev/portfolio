@@ -1,7 +1,7 @@
 ---
 name: "CCNA Learning Platform"
-description: "Self-built web app for CCNA exam preparation — a question bank with more than 160 practice questions, exam mode and learning statistics."
-details: "Next.js 15 app with Prisma/SQLite for CCNA preparation: question bank with exhibits, exam simulation and weak-spot statistics. Self-hosted as an LXC in the homelab."
+description: "Web app for exam practice that started as CCNA preparation: practice and exam modes, spaced repetition and learning statistics."
+details: "Next.js 16 app with Prisma/SQLite, running as version 2 since November 2026: practice and exam modes, spaced repetition and weak-spot statistics. Users can create or import their own questions. The concept is mine and I run the platform myself; the code was written with AI assistance. Self-hosted as an LXC in the homelab."
 tags:
   - "nextjs"
   - "prisma"

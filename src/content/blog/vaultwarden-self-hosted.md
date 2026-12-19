@@ -1,6 +1,6 @@
 ---
 title: Passwort-Manager im eigenen Keller — Vaultwarden self-hosted
-description: Vaultwarden statt Cloud-Passwortmanager — mit Reverse-Proxy, fail2ban und verschlüsseltem restic-Backup. Und warum ich den Tunnel-Container wieder rausgeworfen habe.
+description: Vaultwarden statt Cloud-Passwortmanager — mit Reverse-Proxy und verschlüsseltem restic-Backup. Und warum ich den Tunnel-Container wieder rausgeworfen habe.
 date: 2026-04-25
 tags:
   - vaultwarden
@@ -23,6 +23,7 @@ Bewusst minimal gehalten:
 - **Vaultwarden** im Docker-Container, Daten auf einem persistenten Volume
 - **Reverse-Proxy** mit automatischem TLS davor — der Container selbst spricht nur HTTP intern
 - **fail2ban**, das die Vaultwarden-Logs auf fehlgeschlagene Logins beobachtet und IPs sperrt
+  (inzwischen abgeschaltet, siehe Nachtrag unten)
 - **restic**-Backup, verschlüsselt, auf externen Cloud-Speicher
 
 ```
@@ -36,8 +37,12 @@ Client ──TLS──▶ Reverse-Proxy ──HTTP──▶ Vaultwarden ──�
 Ein öffentlich erreichbarer Login ist ein Brute-Force-Magnet. Vaultwarden schreibt
 fehlgeschlagene Anmeldungen ins Log; ein passender fail2ban-Filter greift das ab und bannt die
 Quell-IP nach wenigen Versuchen auf Firewall-Ebene. Wichtig dabei: dem Proxy beibringen, die
-**echte** Client-IP durchzureichen (`X-Forwarded-For`), sonst bannt fail2ban am Ende den Proxy
+**echte** Client-IP durchzureichen (`X-Real-IP`), sonst bannt fail2ban am Ende den Proxy
 selbst.
+
+> **Nachtrag, Dezember 2026:** fail2ban ist bei mir abgeschaltet. Mein Proxy läuft auf einer anderen
+> Maschine, eine Sperre beim Tresor hält deshalb niemanden auf. Gesperrt wird jetzt am Proxy, bei mir
+> mit CrowdSec. Gegen Passwortraten helfen das Login-Limit von Vaultwarden und ein zweiter Faktor.
 
 ## Backups, die man auch zurückspielen kann
 

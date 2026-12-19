@@ -1,6 +1,6 @@
 ---
 title: 'A CCNA Learning Platform in the Homelab: Deployment and a Cookie That Wouldn''t Stay'
-description: How I deployed my self-built Next.js learning platform as an LXC on Proxmox — and why the login still didn't work at first.
+description: How I deployed my Next.js learning platform as an LXC on Proxmox — and why the login still didn't work at first.
 date: 2026-06-12
 tags:
   - homelab
@@ -12,9 +12,13 @@ draft: false
 ---
 
 For my CCNA exam preparation, I built my own learning platform: Next.js 15, Prisma with
-SQLite, a question bank with a good 160 practice questions including exhibits, an exam mode and
-statistics. Until now, it only ran locally in the dev environment. Time to deploy it properly —
-on my Proxmox host, where my other services already run as containers.
+SQLite, an exam mode and statistics. Until now, it only ran locally in the dev environment.
+Time to deploy it properly — on my Proxmox host, where my other services already run as containers.
+
+> **Update, December 2026:** This post describes version 1. Version 2 has been running since
+> November 2026, built on Next.js 16 and deployed by a script that backs up the database first.
+> Users can create or import their own questions. The concept is mine and I run the platform
+> myself; the code was written with AI assistance.
 
 ## Reusing the deployment pattern
 

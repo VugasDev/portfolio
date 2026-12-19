@@ -1,6 +1,6 @@
 ---
 title: "Media Stack"
-description: "Self-hosted media automation with Jellyfin + the *arr suite: central management, metadata, subtitles and transcoding of my own collection on an unprivileged LXC."
+description: "Self-hosted media automation with Jellyfin + the *arr suite: central management, metadata, subtitles and transcoding of my own collection in a Proxmox LXC."
 status: "aktiv"
 tags: ["jellyfin", "servarr", "docker"]
 stack: ["Jellyfin", "Sonarr", "Radarr", "Prowlarr", "SABnzbd", "Bazarr", "Recyclarr", "Docker", "Proxmox LXC", "ZFS"]
@@ -10,15 +10,14 @@ draft: false
 
 ## Problem
 
-A legally acquired media collection that has grown over the years — Blu-ray and DVD rips of
-my own discs, my own recordings, purchased content — scattered across several drives is
-practically unusable. The goal was a unified, automated library: clean metadata,
-multilingual subtitles, normalized quality and streaming to every device — fully
+A legally acquired media collection of my own that has grown over the years is practically
+unusable when it's scattered across several drives. The goal was a unified, automated library: clean
+metadata, multilingual subtitles, normalized quality and streaming to every device — fully
 self-hosted, without the cloud, cleanly integrated into a VLAN-segmented homelab.
 
 ## Architecture
 
-Everything runs in an unprivileged Proxmox LXC in the server VLAN on linuxserver.io images.
+Everything runs in a Proxmox LXC in the server VLAN, partly on linuxserver.io images.
 Jellyseerr takes requests from the household, the *arr suite automates organization,
 renaming, metadata and library monitoring, Recyclarr enforces reproducible TRaSH guide
 quality profiles, Bazarr adds subtitles, Jellyfin streams to every device.
@@ -37,17 +36,20 @@ flowchart LR
 
 Jellyfin as the media server, Sonarr/Radarr/Prowlarr for library automation and metadata,
 SABnzbd as the download client, Recyclarr for reproducible quality profiles, Bazarr for
-multilingual subtitles — as containers in an LXC (Debian 12, 4 vCPU / 8 GB), storage on ZFS
+multilingual subtitles — as containers in an LXC (Ubuntu 24.04, 4 vCPU / 8 GB), storage on ZFS
 (`tank-storage`).
 
 ## Learnings
 
-- **An unprivileged LXC with targeted capabilities** is the right balance between security
-  and hardware access — no fully privileged container needed.
+- **Verify hardlinks instead of assuming them:** downloads and library sit on the same ZFS
+  pool, yet Sonarr and Radarr copied files on import instead of linking them. By December 2026,
+  1.8 TB of copies, replaced versions and leftovers had piled up in the download folder. Since
+  December 7, both clean up after importing. To see whether a hardlink was created, run
+  `stat -c %h <file>` while the download is still there: a link count of 1 means it's a copy.
 - **Recyclarr** makes quality profiles versionable and reproducible instead of maintaining
   them by hand in every *arr app.
-- **VLAN segmentation (a dedicated server VLAN)** cleanly separates the media services from
-  the rest of the network.
+- **VLAN segmentation:** the media services sit in the server VLAN alongside the other
+  services, separated from the client, IoT and guest networks.
 - **GPU transcoding (NVIDIA NVENC)** has been running since June: the host's GTX 1050 is
-  passed through to the unprivileged LXC via a device mount, and NVENC including tone
+  passed through to the LXC via a device mount, and NVENC including tone
   mapping manages around 4.5× real time in testing.

@@ -11,7 +11,7 @@ draft: false
 ---
 
 > **Note:** This post only covers building and automating a media server for content you
-> created yourself or acquired legally (your own disc rips, your own productions, licensed
+> created yourself or acquired legally (your own media, your own productions, licensed
 > downloads). Obtaining content is not the subject of this post.
 
 My media library was a mess for a long time: files with cryptic names, missing covers, folder
@@ -29,7 +29,7 @@ Suite** built around Jellyfin.
 - **Recyclarr** — keeps my quality profiles reproducible
 - **SABnzbd** — download client for my legitimate sources
 
-Everything runs in containers on a dedicated segment, separated from the rest of the network.
+Everything runs in containers in the server VLAN, separated from the client, IoT and guest networks.
 
 ## The most important decision: the folder structure
 
@@ -39,12 +39,18 @@ Sounds unspectacular, but it's the foundation. All containers see **the same** m
 with separate volumes hurt exactly here: every file existed twice, and the disk filled up faster
 than the library grew.
 
+> **Update, December 2026:** On my setup, those hardlinks never existed. Sonarr and Radarr copied
+> files on import, even though downloads and library sit on the same ZFS pool. By December, that had
+> left 1.8 TB of copies, replaced versions and leftovers in the download folder. Since December 7,
+> both clean up after importing. You can check this with `stat -c %h <file>` while the download is
+> still there: a link count of 1 means it's a copy.
+
 ## What the automation takes off my hands
 
 When a new title comes in, this happens without me lifting a finger:
 
 1. Sonarr/Radarr recognizes it and names it consistently
-2. The file moves into the library via hardlink
+2. The file lands in the library (on hardlinks, see the update above)
 3. Bazarr downloads matching subtitles
 4. Jellyfin pulls metadata and covers and shows it right away
 
@@ -70,6 +76,10 @@ NVIDIA container runtime to pass the GPU cleanly through to the Jellyfin contain
 next step — and a good example that "hardware present" and "hardware usable" are two different
 tickets in a homelab.
 
+> **Update, December 2026:** This is done. Since June 11, 2026, Jellyfin has been transcoding with
+> NVENC on the GTX 1050. I describe how I got there in
+> [GPU Transcoding for Jellyfin](/en/blog/jellyfin-nvenc-secure-boot).
+
 ## Learnings
 
 - **Folder structure first.** Hardlinks fail silently on separate volumes. Setting this up
@@ -81,6 +91,9 @@ tickets in a homelab.
   can't.
 - **Its own segment.** The media stack has no business with the rest of the network; its own
   VLAN and a reverse proxy in front are mandatory.
+
+  > **Update, December 2026:** On my setup, it isn't a VLAN just for media. The stack sits in the
+  > server VLAN alongside my other services.
 
 If you want to rebuild this step by step: I wrote up the details in the
 [Servarr Suite guide](/en/guides/servarr-suite).

@@ -1,6 +1,6 @@
 ---
-title: VLAN-Segmentierung & Zero-Trust mit OPNsense
-description: Vom flachen Netz zu segmentierten VLANs mit Default-Deny-Firewall — Interfaces, Regeln, DNS-Zwang und Reverse-Proxy-Routing auf OPNsense.
+title: VLAN-Segmentierung und Default-Deny mit OPNsense
+description: Vom flachen Netz zu segmentierten VLANs mit Default-Deny-Firewall — Interfaces, Regeln, DNS-Umleitung und Reverse-Proxy-Routing auf OPNsense.
 date: 2026-06-03
 difficulty: Fortgeschritten
 tags:
@@ -20,7 +20,7 @@ draft: false
 
 Ein flaches Netz, in dem der Smart-TV im selben Segment liegt wie der Hypervisor, ist bequem — und
 ein Sicherheitsproblem. Dieser Guide zeigt, wie du dein Netz auf **OPNsense** in VLANs zerlegst und
-schrittweise auf **Zero-Trust** (Default-Deny) umstellst.
+schrittweise auf **Default-Deny** umstellst.
 
 ## Zielbild
 
@@ -34,7 +34,7 @@ schrittweise auf **Zero-Trust** (Default-Deny) umstellst.
 
 ## 1. VLAN-Interfaces anlegen
 
-Unter *Interfaces → Other Types → VLAN* legst du pro Segment ein VLAN auf deinem physischen
+Unter *Interfaces → Devices → VLAN* legst du pro Segment ein VLAN auf deinem physischen
 LAN-Interface (z. B. `igb0`) an — die VLAN-ID ist das Tag, das auf dem Switch-Trunk verwendet wird.
 Danach unter *Interfaces → Assignments* jedes VLAN als eigenes Interface zuweisen (opt1, opt2 …),
 aktivieren und ihm eine statische Gateway-IP geben (z. B. `10.0.10.1` für SRV).
@@ -44,7 +44,7 @@ als Access-Ports im jeweiligen VLAN, und der Hypervisor-Port als Trunk, damit VM
 
 ## 2. DHCP pro VLAN
 
-Pro Interface einen eigenen DHCP-Bereich (*Services → DHCPv4*). Wichtig: den DHCP-Server des alten
+Pro Interface einen eigenen DHCP-Bereich (*Services → Kea DHCP*). Wichtig: den DHCP-Server des alten
 Provider-Routers **abschalten**, sonst vergeben zwei Server parallel Leases und du jagst
 sporadischen Doppel-IPs hinterher.
 
@@ -70,19 +70,31 @@ PASS   CLIENT-net → !RFC1918                           # Internet
 IOT und GUEST bekommen **kein** Inter-VLAN-Allow — nur DNS und (für IOT) eng begrenztes Internet.
 GUEST sieht ausschließlich das Internet, sonst nichts.
 
-## 4. DNS erzwingen (Anti-Hijack)
+Alle Regeln in diesem Guide gelten für IPv4. Hat dein Netz auch IPv6, brauchst du dafür eigene
+Regeln, denn eine Sperre für RFC1918-Adressen greift dort nicht.
+
+## 4. DNS auf den eigenen Resolver umleiten
 
 Geräte — besonders IoT — bringen gern hartcodierte DNS-Server (8.8.8.8 &amp; Co.) mit und umgehen so
-deine Filterung. Zwei Regeln schließen das:
+deine Filterung. Für klassisches DNS (Port 53) fängt das eine Umleitung ab:
 
 ```
-BLOCK  VLAN-net → !DNS-Server : 53           # alles außer dem eigenen Resolver blocken
-NAT    VLAN-net → any : 53  ⇒  DNS-Server    # Port-Forward (DNAT) hardcodierter Anfragen umbiegen
+NAT    VLAN-net → any : 53  ⇒  DNS-Server    # Port-Forward (DNAT), greift vor den Filterregeln
+PASS   VLAN-net → DNS-Server : 53            # muss vor der RFC1918-Sperre stehen
+BLOCK  VLAN-net → RFC1918
+BLOCK  VLAN-net → !DNS-Server : 53           # vor der Internet-Regel, nur falls die Umleitung ausfällt
 ```
 
-Die erste Regel verbietet fremde DNS-Server, die zweite (eine Port-Weiterleitung) biegt hartcodierte
-Anfragen transparent auf deinen eigenen Resolver um. Damit läuft *jede* Namensauflösung über deinen
-Filter — egal was das Gerät einträgt.
+Der Schutz ist die Umleitung (eine Port-Weiterleitung): Sie biegt hartcodierte Anfragen transparent
+auf deinen eigenen Resolver um. Die Sperre für fremde DNS-Server dahinter greift nur, falls die
+Umleitung ausfällt.
+
+Achte auf die Reihenfolge: Wenn die Filterregeln an der Reihe sind, steht als Ziel schon dein
+Resolver im Paket, und der hat eine private Adresse. Steht die RFC1918-Sperre vor der DNS-Erlaubnis,
+verwirft die Firewall die umgeleiteten Anfragen.
+
+Verschlüsseltes DNS (DoH, DoT) erfasst das nicht. Ein Gerät, das es nutzt, kommt weiter an deinem
+Filter vorbei.
 
 ## 5. Zentrales Routing über einen Reverse-Proxy
 
@@ -92,19 +104,21 @@ Das reduziert die Firewall-Regeln drastisch und gibt dir einen einzigen, saubere
 für Web-Dienste.
 
 ```
-PASS   alle VLANs → ReverseProxy:443   (tcp)
+PASS   VLAN-net → ReverseProxy:443   (tcp)   # nicht für IOT und GUEST
 ```
 
 ## 6. Sicher umstellen, ohne sich auszusperren
 
 - Arbeite über einen **Konsolen-Zugang** (oder ein Interface, das du nicht gerade umkonfigurierst).
-- Nutze *Apply* mit der **Rollback-Funktion** — OPNsense kann Änderungen nach Timeout zurücknehmen.
+- Sichere vorher die Konfiguration und halte den Konsolenzugang bereit: Über das Konsolenmenü lässt
+  sich eine frühere Konfiguration zurückspielen. Auf ein automatisches Zurücksetzen verlasse ich mich
+  nicht, in meiner OPNsense 26.7 gibt es das für Filterregeln nicht mehr.
 - Stelle **ein** VLAN nach dem anderen auf Default-Deny um und teste jeden Flow bewusst.
 - Führe ein kurzes Logbuch: jede Allow-Regel mit einer Notiz, *warum* es sie gibt. Dein zukünftiges
   Ich wird es dir danken.
 
 ## Fazit
 
-Zero-Trust im Homelab ist kein Schalter, sondern eine Haltung: Jede Verbindung ist verboten, bis du
-sie bewusst erlaubst. Mit sauberen VLANs, erzwungenem DNS und einem zentralen Reverse-Proxy bekommst
+Default-Deny im Homelab ist kein Schalter, sondern eine Haltung: Jede Verbindung ist verboten, bis du
+sie bewusst erlaubst. Mit sauberen VLANs, umgeleitetem DNS und einem zentralen Reverse-Proxy bekommst
 du ein Netz, das man dokumentieren, prüfen und ruhigen Gewissens ans Internet hängen kann.

@@ -59,6 +59,10 @@ den Umweg über die öffentliche IP nehmen. Drei Auth-Klassen sortieren die Dien
   erzwingt davor den Authentik-Login.
 - **Break-glass** — jeder Dienst bleibt intern per Direkt-IP erreichbar, falls SSO mal steht.
 
+> **Nachtrag, Dezember 2026:** Die Oberflächen von Firewall und Hypervisor sind nur noch aus dem
+> eigenen Netz oder per VPN erreichbar, ebenso die meisten anderen Verwaltungsseiten. Ein Login
+> davor ist gut, gar nicht erreichbar zu sein ist besser.
+
 So weit die Theorie. Jetzt zu den Stellen, an denen die Realität zurückschlug.
 
 ## Bug 1: Ein Schrägstrich, der Postgres unerreichbar machte
@@ -106,8 +110,8 @@ erreichbar ist — genau richtig für einen Umzug im laufenden Betrieb.
 ## Der Ausfall, den ich selbst verursacht habe
 
 Jetzt der unangenehme Teil. Damit Pangolin im LAN erreichbar wird, musste AdGuard einen
-DNS-Rewrite bekommen. Ich fügte den Eintrag ein, startete AdGuard neu — und \*\*das halbe Netz
-verlor DNS\*\*. `:53` band nicht mehr. `systemctl` meldete den Dienst als `active`, der Prozess
+DNS-Rewrite bekommen. Ich fügte den Eintrag ein, startete AdGuard neu — und **das halbe Netz
+verlor DNS**. `:53` band nicht mehr. `systemctl` meldete den Dienst als `active`, der Prozess
 war da, das Log endete stumm nach „starting https server", und nichts lauschte auf Port 53.
 
 Ich verrannte mich gründlich: Config-YAML verdächtigt, `bind_hosts` geprüft, IPv6
@@ -192,8 +196,8 @@ sofortigem Rückfallnetz:
    `configctl filter reload`, und im Live-`pfctl` gegengeprüft, dass die Regel wirklich greift.
 3. **DNS:** Und hier noch eine Überraschung. Der Wildcard `*.vugas.de` war gar kein A-Record,
    sondern ein CNAME auf den Dedicated. Also auf einen A-Record mit meiner Heim-IP umgestellt.
-   Prompt zeigten `sonarr` & Co. trotzdem noch auf den alten Server: Sie hatten **eigene,**
-\*\*   spezifische\*\* Records, die den Wildcard überschrieben. Die mussten einzeln mit.
+   Prompt zeigten `sonarr` & Co. trotzdem noch auf den alten Server: Sie hatten **eigene,
+   spezifische** Records, die den Wildcard überschrieben. Die mussten einzeln mit.
 
 Weil meine Heim-IP dynamisch ist, war der letzte Schliff, den DDNS-Updater zu erweitern: Er
 pflegt jetzt neben den Einzel-Hosts auch den Wildcard-Record (mit `set -f`, sonst expandiert die

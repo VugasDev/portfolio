@@ -60,6 +60,10 @@ the detour via the public IP. Three auth classes sort the services:
 - **Break-glass** — every service stays reachable internally via its direct IP, in case SSO is
   ever down.
 
+> **Update, December 2026:** The firewall and hypervisor interfaces can now only be reached from my
+> own network or via VPN, and so can most of the other admin pages. A login in front is good; not
+> being reachable at all is better.
+
 So much for theory. Now to the places where reality hit back.
 
 ## Bug 1: A slash that made Postgres unreachable

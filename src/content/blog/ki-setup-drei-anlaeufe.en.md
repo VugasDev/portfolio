@@ -61,7 +61,7 @@ flowchart TD
 ### The hardware problem: a homelab, not a data center
 
 The decisive difference from Mario: he has a company behind him and can set up his own AI
-servers. I have a **small server without a GPU** and a **desktop PC with a gaming GPU (RTX
+servers. I have a **small server without an AI-capable GPU** and a **desktop PC with a gaming GPU (RTX
 4070, 12 GB)** that can run local models at least to some extent.
 
 That led to the **multi-host idea**: Cortex itself runs around the clock on the server, and
@@ -216,7 +216,7 @@ The fix had three parts:
 ### The vault joins in
 
 With a stable foundation, the Obsidian vault could finally serve as a real working memory.
-It's organized by areas of life (apprenticeship, bachelor's degree, work, personal, homelab),
+It's organized by areas of life (apprenticeship, Bachelor Professional, work, personal, homelab),
 every subject has a fixed structure, and my rough notes turn into polished study notes.
 
 Since October 1, a **routine** runs every morning at five: a snapshot is taken, then a Claude

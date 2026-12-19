@@ -30,6 +30,9 @@ I flashed a Sophos appliance with **OPNsense** and made it the central firewall/
 then, the ISP router only runs as a plain modem (a bridge-like transition phase). Behind it sit
 a VLAN-capable switch and an access point that maps the Wi-Fi SSIDs to VLANs.
 
+> **Update, December 2026:** The Sophos appliance was retired on 21 October 2026. OPNsense now runs on
+> different hardware, and I carried the ruleset over unchanged.
+
 | VLAN | Name   | Purpose                            |
 |------|--------|------------------------------------|
 | 1    | MGMT   | OPNsense, switch, Proxmox host     |
@@ -66,6 +69,10 @@ longer sees the server network, guests see nothing but the internet, and every i
 connection is now an explicit, documented rule instead of an implicit "everyone talks to
 everyone".
 
-How the segmentation turned into a real zero-trust firewall — default deny, DNS hijack block
-and mandatory reverse proxy — deserves its own guide. Either way, the move itself was the
+> **Update, December 2026:** That was only true for IPv4, and even there the IoT network can reach a few
+> explicitly allowed services in the server network. Since 12 December 2026, IoT, guests and the DMZ
+> have been separated from the internal networks over IPv6 as well.
+
+How the segmentation turned into a firewall with default deny, DNS redirection and a central
+reverse proxy deserves its own guide. Either way, the move itself was the
 prerequisite for everything that came after.

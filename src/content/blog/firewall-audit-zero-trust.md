@@ -1,6 +1,6 @@
 ---
 title: Firewall-Audit per API — wenn die GUI lügt und pfctl die Wahrheit sagt
-description: Ein vollständiges Audit meiner OPNsense-Zero-Trust-Regeln über die API. Wie ein vermeintlich kritischer DNS-Bug sich als Darstellungsartefakt entpuppte — und warum man Firewall-Regeln immer im Live-Kernel gegenprüfen muss.
+description: Ein vollständiges Audit meiner OPNsense-Regeln über die API. Wie ein vermeintlich kritischer DNS-Bug sich als Darstellungsartefakt entpuppte, warum man Firewall-Regeln immer im Live-Kernel gegenprüfen muss und welchen echten DNS-Fehler ich dabei übersehen habe.
 date: 2026-06-04
 tags:
   - opnsense
@@ -12,7 +12,7 @@ draft: false
 ---
 
 Im Post zum [Netzwerk-Upgrade](/blog/netzwerk-upgrade) hatte ich es angeteasert: Aus der
-VLAN-Segmentierung wurde eine echte Zero-Trust-Firewall mit Default-Deny und DNS-Hijack-Block.
+VLAN-Segmentierung wurde eine Firewall mit Default-Deny für IPv4 und DNS-Hijack-Block.
 Ein paar Wochen später wollte ich wissen, ob das alles noch so läuft wie gedacht — und habe ein
 vollständiges Audit meiner OPNsense gefahren, mit einer KI als Zuarbeiterin am Terminal. Über die
 API, nicht über die GUI. Das Ergebnis war lehrreicher als erwartet.
@@ -88,11 +88,20 @@ und der DNAT-Redirect lenkt das `:53`-Paket transparent auf den AdGuard um. Desh
 expliziten Erlaubnis-Regeln faktisch leer, und das System funktioniert trotzdem.
 
 Die 122 geblockten Pakete? Kein DNS, sondern korrekt isolierte IoT-Broadcasts und
-Cross-VLAN-Versuche eines Smart-Home-Geräts. Genau das, was Zero-Trust wegfiltern soll.
+Cross-VLAN-Versuche eines Smart-Home-Geräts. Genau das, was die Netztrennung wegfiltern soll.
 
 **Lektion 2:** Eine Regel kann den richtigen Effekt haben, aber aus einem ganz anderen Grund
 als ihr Name suggeriert. Ohne den Blick in die State-Table und die Trefferzähler hätte ich das
 nie verstanden — und im schlimmsten Fall „repariert", was gar nicht kaputt war.
+
+> **Nachtrag, Dezember 2026:** Hier lag ich falsch. Null Treffer auf der DNS-Erlaubnis im IoT-Netz
+> waren nicht harmlos, sondern das Zeichen für einen Fehler. Die Firewall schreibt das Ziel der
+> Anfragen zuerst auf den internen Resolver um, und die Sperre für private Adressen stand vor der
+> Erlaubnis. Im August zählte die Sperre 3.645 Pakete, die Erlaubnis null, und beim Resolver kam aus
+> dem IoT-Netz keine Anfrage an. Mein Audit hatte das übersehen. Auch dass unter den 122 Paketen oben
+> kein DNS war, ist damit nicht belegt. Seit August steht die Erlaubnis vor der Sperre. Dieselbe
+> falsche Reihenfolge stand auch im Gästenetz, dort ist sie seit Dezember korrigiert. Für mich gilt seitdem: Ein
+> Zähler auf null braucht eine Erklärung, die ich nachgemessen habe.
 
 ## Was tatsächlich verbessert wurde
 
@@ -101,6 +110,11 @@ Nach der ganzen Detektivarbeit blieben echte, saubere Änderungen übrig:
 - **Vier tote/redundante Regeln entfernt** — darunter zwei, die DNS auf `any:53` erlaubten und
   damit (in der Eval-Reihenfolge vor dem Hijack-Block) den eigentlichen Schutz aushebelten.
   Jetzt ist der DNS-Hijack-Block ein _echter_ Enforcer, nicht nur dekorativ.
+
+  > **Nachtrag, Dezember 2026:** Der „echte Enforcer“ stimmt nicht. Der Schutz ist die Umleitung. Die
+  > Sperre dahinter greift nur, falls die Umleitung ausfällt. DNS über HTTPS oder TLS erfasst beides
+  > nicht.
+
 - **DMZ-Isolation nachgezogen:** Das (noch leere) DMZ-VLAN hatte keine RFC1918-Blocks. Proaktiv
   ergänzt, damit ein künftiger Host dort von Anfang an isoliert ist.
 - **Alles dokumentiert** — inklusive des Gateway-DNS-Pfades, damit ich beim nächsten Audit nicht
@@ -117,3 +131,7 @@ Absichtserklärungen, kein Beweis für Verhalten; Trefferzähler lügen nicht. U
 am Terminal beschleunigt so ein Audit enorm — solange ich jeden ihrer Befunde selbst empirisch
 gegenprüfe, statt dem ersten Eindruck zu glauben. Genau dieser Moment „🔴 kritisch → doch nur ein
 Darstellungsartefakt" hat mir mehr über mein eigenes Netz beigebracht als jede grüne Statusseite.
+
+> **Nachtrag, Dezember 2026:** Die Trefferzähler haben nicht gelogen, ich habe sie falsch gedeutet.
+> Einen echten Fehler bei der DNS-Erlaubnis habe ich in diesem Audit übersehen, siehe den Nachtrag beim
+> Regel-Reihenfolge-Rätsel.

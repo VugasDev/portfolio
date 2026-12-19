@@ -1,56 +1,63 @@
 ---
 title: "CCNA Learning Platform"
-description: "Self-built web app for CCNA exam preparation — a question bank with exhibits, exam simulation and learning statistics, self-hosted in the homelab."
+description: "Web app for exam practice that started as CCNA preparation: practice and exam modes, spaced repetition and learning statistics, self-hosted in the homelab."
 status: "aktiv"
 tags: ["nextjs", "prisma", "ccna", "selfhosted"]
-stack: ["Next.js 15", "React 19", "TypeScript", "Prisma", "SQLite", "Tailwind CSS 4", "Zod", "Vitest", "Proxmox LXC", "systemd"]
+stack: ["Next.js 16", "React 19", "TypeScript", "Prisma", "SQLite", "Tailwind CSS 4", "Zod", "Vitest", "Proxmox LXC", "systemd"]
 screenshots: []
 draft: false
 ---
 
 ## Problem
 
-To prepare for the Cisco CCNA certification, I wanted to practise in a targeted way with my
-own question bank — including the exhibits (network diagrams, CLI output) that are the real
-core of many questions. The available tools were either too inflexible for me or kept the
-questions in formats that allowed neither a real exam simulation nor an evaluation by topic.
+To prepare for the Cisco CCNA certification, I wanted to practise in a targeted way. The
+available tools were either too inflexible for me or kept the questions in formats that
+allowed neither a real exam simulation nor an evaluation by topic.
 
-So I built the platform myself: more than 160 practice questions with locally stored exhibit
-images, an exam mode with a time limit and evaluation, and personal statistics that show
-strengths and weaknesses per topic — so I practise where it's needed instead of going round
-in circles through the whole catalogue.
+That led to a platform of my own: a practice mode with immediate feedback, an exam mode
+with an evaluation at the end, and personal statistics that show my hit rate and weakest
+questions — so I practise where it's needed instead of going round in circles through all
+the questions. The concept is mine and I run the platform myself; the code was written
+with AI assistance.
+
+Version 2 has been running since November 2026. It is no longer limited to the CCNA, and a
+study mode schedules reviews of questions and flashcards using the FSRS algorithm. Users
+can create or import their own questions.
 
 ## Architecture
 
-A Next.js 15 app (App Router) with API routes as the backend and Prisma on SQLite as the
+A Next.js 16 app (App Router) with API routes as the backend and Prisma on SQLite as the
 database. SQLite is a deliberate choice for the MVP: no separate database server, trivial
 backups — but the schema avoids SQLite specifics (enums as validated strings, JSON as text
-columns), so a migration to PostgreSQL remains possible at any time.
+columns), so a switch to PostgreSQL remains possible. I would have to swap the provider and
+adapter and regenerate the migrations, because the existing ones are SQLite-specific.
 
 ```mermaid
 flowchart LR
   B["Browser (React 19)"] -->|"Session cookie"| N["Next.js App Router + API routes"]
   N --> P["Prisma ORM"]
   P --> S[("SQLite")]
-  Q["questions.json + exhibits"] -->|"Seed import"| P
+  Q["Questions as JSON"] -->|"Import with dry run"| N
 ```
 
-The platform supports multiple users: registration only with an invitation code, session
+The platform supports multiple users: registration with a registration code, session
 auth with httpOnly cookies, session rotation on login (OWASP) and an audit log for
-security-relevant actions. Zod validates input at the API boundary, bcrypt hashes passwords.
-The question bank is seeded into the database from a JSON file — idempotently, so new or
-corrected questions flow in with another seed run without touching user data.
+security-relevant actions. Zod validates input, bcrypt hashes passwords. Questions live in
+collections: logged-in users create them in the editor or import them as JSON, with a dry
+run before anything is saved. A collection stays private or is shared by username or link.
 
 ## Deployment in the homelab
 
 The app runs as an unprivileged LXC on my Proxmox host, following the same pattern as my
 other services: Debian base, its own IP in the server VLAN, autostart, storage on the ZFS
-pool. The deployment itself is deliberately simple — project tarball, `npm ci`, Prisma
-schema push, seed, production build and a small systemd unit with `Restart=on-failure`. The
-platform is reachable via its own subdomain with TLS.
+pool. A script handles the deployment: it transfers the Git state as an archive, stops the
+service, backs up the database and runs `npm ci`, the Prisma migrations and the production
+build. Then it starts the systemd unit (`Restart=on-failure`) and checks that the app
+responds. If a step fails before the switchover, it restores the backup and starts the old
+version again. The platform is reachable via its own subdomain with TLS.
 
-Things got interesting at the first login test: the login went through on the server
-without errors, but the browser kept landing back on the login page. A `curl` against the
+Things got interesting at the first login test of version 1: the login went through on the
+server without errors, but the browser kept landing back on the login page. A `curl` against the
 login API showed the cause in the `Set-Cookie` header — the session cookie carried the
 `Secure` flag (tied to `NODE_ENV=production`), while I was still testing over plain HTTP.
 Browsers silently discard `Secure` cookies over HTTP. The fix: the flag stays the default in
@@ -63,7 +70,7 @@ temporary exception that was removed again after the switch to TLS.
   a hidden assumption that strikes exactly when you test without TLS.
 - **Proof first, then the fix.** A single targeted `curl` against the login API narrowed
   the problem down unambiguously before anything was changed.
-- **Migration readiness costs almost nothing in an MVP** — avoiding SQLite specifics was
-  trivial and keeps the path to PostgreSQL open.
+- **Migration readiness costs almost nothing in an MVP** — avoiding SQLite specifics in the
+  schema was trivial and keeps the path to PostgreSQL open.
 - **Reused deployment patterns pay off:** because all containers follow the same scheme,
   the new service was in production, debugging included, in under an hour.

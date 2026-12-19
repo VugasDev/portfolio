@@ -1,6 +1,6 @@
 ---
 title: A Password Manager in My Own Basement — Self-Hosted Vaultwarden
-description: Vaultwarden instead of a cloud password manager — with a reverse proxy, fail2ban and encrypted restic backups. And why I threw the tunnel container back out.
+description: Vaultwarden instead of a cloud password manager — with a reverse proxy and encrypted restic backups. And why I threw the tunnel container back out.
 date: 2026-04-25
 tags:
   - vaultwarden
@@ -23,6 +23,7 @@ Deliberately kept minimal:
 - **Vaultwarden** in a Docker container, data on a persistent volume
 - a **reverse proxy** with automatic TLS in front of it — the container itself only speaks HTTP internally
 - **fail2ban**, which watches the Vaultwarden logs for failed logins and bans IPs
+  (since switched off, see the update below)
 - **restic** backups, encrypted, to external cloud storage
 
 ```
@@ -36,7 +37,11 @@ Client ──TLS──▶ Reverse proxy ──HTTP──▶ Vaultwarden ──�
 A publicly reachable login is a magnet for brute-force attempts. Vaultwarden writes failed
 logins to its log; a matching fail2ban filter picks them up and bans the source IP at the
 firewall level after a few attempts. The important detail: teach the proxy to pass through the
-**real** client IP (`X-Forwarded-For`), otherwise fail2ban ends up banning the proxy itself.
+**real** client IP (`X-Real-IP`), otherwise fail2ban ends up banning the proxy itself.
+
+> **Update, December 2026:** I have switched fail2ban off. My proxy runs on a different machine, so a
+> ban at the vault doesn't stop anyone. Blocking now happens at the proxy, in my case with CrowdSec.
+> What helps against password guessing is Vaultwarden's login rate limit and a second factor.
 
 ## Backups you can actually restore
 

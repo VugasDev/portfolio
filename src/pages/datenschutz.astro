@@ -10,8 +10,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="text-(--color-text-soft) text-[0.95rem] leading-[1.65] max-w-[62ch] mt-6"
        style="font-family: var(--font-sans)">
       Kurzfassung: Diese Seite ist statisch, self-hosted in Deutschland, setzt keine Cookies,
-      nutzt kein Tracking und l&auml;dt keine externen Ressourcen. Es f&auml;llt nur das an,
-      was ein Webserver technisch braucht.
+      nutzt kein Tracking und l&auml;dt auf den Inhaltsseiten keine externen Ressourcen. Es fallen nur
+      Server-Protokolle an, die ich auch zur Abwehr von Angriffen auswerte.
     </p>
   </header>
 
@@ -39,8 +39,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="mt-3">
         Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren und
         stabilen Betrieb der Website, z.&nbsp;B. Abwehr von Angriffen). Die Logs werden
-        ausschlie&szlig;lich zu diesem Zweck verwendet, nicht mit anderen Datenquellen
-        zusammengef&uuml;hrt und nach kurzer Zeit automatisch gel&ouml;scht.
+        ausschlie&szlig;lich zu diesem Zweck verwendet und bei der n&auml;chsten
+        Aktualisierung der Website gel&ouml;scht.
+      </p>
+      <p class="mt-3">
+        Zum Schutz vor Angriffen wertet die Software CrowdSec die Zugriffsprotokolle am Eingang
+        des Servers aus. Bei einem Angriffsverdacht werden die IP-Adresse, der Zeitpunkt und die
+        Art des Angriffs an den Anbieter CrowdSec (Frankreich) &uuml;bermittelt, der daraus eine
+        gemeinsame Sperrliste erstellt. Umgekehrt gleicht mein Server Zugriffe mit dieser Liste
+        ab. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Abwehr
+        von Angriffen). Diese Protokolle werden nach sp&auml;testens acht Tagen
+        gel&ouml;scht.
       </p>
     </section>
 
@@ -48,8 +57,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="rule mb-5"><span>3. Keine Cookies, kein Tracking</span></div>
       <p>
         Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Dienste und
-        bindet keine Inhalte von Drittservern ein. Schriftarten werden lokal vom eigenen Server
-        ausgeliefert &mdash; es findet keine Verbindung zu Google Fonts oder anderen
+        bindet auf den Inhaltsseiten keine Inhalte von Drittservern ein. Schriftarten werden lokal vom eigenen Server
+        ausgeliefert &mdash; es findet dabei keine Verbindung zu Google Fonts oder anderen
         CDN-Diensten statt.
       </p>
     </section>

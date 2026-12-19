@@ -13,7 +13,7 @@ draft: false
 ---
 
 > **Note:** This guide only covers building and automating a media server for content you created
-> yourself or acquired legally (your own disc rips, your own productions, licensed downloads) —
+> yourself or acquired legally (your own media, your own productions, licensed downloads) —
 > installation, reverse proxy, quality profiles, subtitles, transcoding and hardening. Obtaining
 > content is not the subject of this guide.
 
@@ -83,9 +83,22 @@ services:
   # radarr, prowlarr, bazarr, sabnzbd likewise ...
 ```
 
-> **The hardlink rule:** The download directory and the media library must live under **one**
-> shared volume (e.g. `/srv/media/downloads` and `/srv/media/library`). Only then can
-> Sonarr/Radarr import via hardlink instead of copying — that saves space and is instant.
+> **The hardlink rule:** The download directory and the media library must live on **one**
+> filesystem and be reachable inside the container through **one** shared mount (e.g. `/srv/media`
+> with `downloads` and `library` underneath). Only then can Sonarr/Radarr import via hardlink instead
+> of copying — that saves space and is instant. Two separate mounts aren't enough, even if they point
+> to the same disk. On ZFS, every dataset is its own filesystem, so sharing a pool isn't enough
+> either.
+
+Check this after the first import, while the download is still there. On my setup, Sonarr and Radarr
+copied files even though both folders sit on the same ZFS pool.
+
+```bash
+stat -c '%h %n' /srv/media/library/<file>
+```
+
+The number at the front is the link count: 2 or more means hardlink, 1 means copy. Once the download
+has been moved or deleted, a 1 no longer tells you anything.
 
 ## 2. Prowlarr as the single source of truth
 

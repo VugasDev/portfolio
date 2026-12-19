@@ -1,6 +1,6 @@
 ---
 title: Paperless-ngx mit RAG-Chatbot
-description: Papierloses Dokumenten-Management aufsetzen — OCR mit Paperless-ngx, KI-gestützte Metadaten und ein lokaler RAG-Chatbot über Qdrant, der deine Dokumente beantwortet.
+description: Papierloses Dokumenten-Management aufsetzen — OCR mit Paperless-ngx, KI-gestützte Metadaten und ein RAG-Chatbot über Qdrant, der Fragen zu deinen Dokumenten beantwortet. Komplett lokal möglich, bei mir mit der API von Mistral.
 date: 2026-06-03
 difficulty: Fortgeschritten
 tags:
@@ -14,12 +14,15 @@ order: null
 draft: false
 ---
 
-> **Hinweis:** Der gesamte hier beschriebene Pfad — OCR, Embeddings, LLM — bleibt **lokal**. Bei
-> privater Post (Verträge, Rechnungen, Behörden) ist das kein Nice-to-have, sondern der Grund,
-> es überhaupt selbst zu hosten.
+> **Hinweis:** Der hier beschriebene Pfad (OCR, Embeddings, LLM) lässt sich komplett **lokal**
+> betreiben, die Modelle zum Beispiel über Ollama. Bei mir laufen nur Texterkennung und Suchindex lokal.
+> Embeddings, Chat und inzwischen auch die Metadaten laufen über die API von Mistral, der erkannte Text
+> geht also an einen Cloud-Anbieter. Die Nutzung für das Training ist dort seit September 2026
+> abgeschaltet. Wer private Post (Verträge, Rechnungen, Behörden) gar nicht weitergeben will, braucht
+> für Embeddings, Chat und Metadaten lokale Modelle.
 
 Ziel dieses Guides: Dokumente nicht nur durchsuchbar machen, sondern *befragbar*. In drei Stufen —
-von OCR über automatische Metadaten bis zu einem lokalen **RAG-Chatbot**.
+von OCR über automatische Metadaten bis zu einem **RAG-Chatbot**.
 
 ## Stufe 1: Paperless-ngx + OCR
 
@@ -63,7 +66,8 @@ for doc in docs:
     api.patch(f"/api/documents/{doc['id']}/", json=meta)
 ```
 
-Das LLM läuft lokal (z. B. via Ollama) — kein Dokument verlässt das Haus.
+Läuft das LLM lokal (z. B. via Ollama), verlässt bei diesem Schritt kein Dokument das Haus. Bei mir
+übernimmt ihn inzwischen ein Modell von Mistral, der OCR-Text geht dafür an deren API.
 
 ## Stufe 3: RAG mit Qdrant
 
@@ -100,4 +104,4 @@ den Unterschied zwischen „nett" und „vertrauenswürdig".
 
 Paperless macht Dokumente durchsuchbar, das LLM vergibt die Metadaten, und Qdrant macht den
 Aktenschrank gesprächsfähig. Drei überschaubare Bausteine — und am Ende beantwortet dein Archiv
-Fragen, ohne dass ein Dokument das Haus verlässt.
+Fragen. Nur wenn auch alle Modelle lokal laufen, verlässt dabei kein Dokument das Haus.
