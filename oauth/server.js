@@ -31,6 +31,9 @@ if (!OAUTH_CLIENT_ID || !OAUTH_CLIENT_SECRET || !REDIRECT_URL || !ORIGIN) {
 const PORT = Number(process.env.PORT) || 3000;
 const SCOPE = 'repo,user';
 
+// Werte landen in einem <script>-Block: "<" maskieren, damit </script> aus der Adresse ihn nicht beendet.
+const sicher = (wert) => JSON.stringify(wert).replace(/</g, '\\u003c');
+
 function renderCallback(status, tokenOrError) {
   const payload = status === 'success'
     ? { token: tokenOrError, provider: 'github' }
@@ -41,8 +44,8 @@ function renderCallback(status, tokenOrError) {
     <pre id="log" style="white-space:pre-wrap;font-size:12px"></pre>
     <script>
     (function() {
-      var message = ${JSON.stringify(msg)};
-      var origin  = ${JSON.stringify(ORIGIN)};
+      var message = ${sicher(msg)};
+      var origin  = ${sicher(ORIGIN)};
       var log = document.getElementById('log');
       function L(s){ log.textContent += s + '\\n'; console.log('[oauth-popup]', s); }
 
@@ -50,7 +53,6 @@ function renderCallback(status, tokenOrError) {
       L('has opener=' + !!window.opener);
       L('my origin=' + window.location.origin);
       L('target origin=' + origin);
-      L('message=' + message);
 
       // Sveltia CMS / Decap CMS BroadcastChannel Support
       try {
@@ -70,6 +72,8 @@ function renderCallback(status, tokenOrError) {
       }
 
       window.addEventListener('message', function(e) {
+        // Nur der eigenen Seite antworten, sonst kann jede fremde Seite das Token abholen.
+        if (e.origin !== origin) return;
         L('received msg origin=' + e.origin + ' data=' + JSON.stringify(e.data).slice(0, 80));
         if (typeof e.data === 'string' && e.data.indexOf('authorizing:') === 0) {
           send(e.origin, 'handshake-response');
