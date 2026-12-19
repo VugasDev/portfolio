@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { a11yBaseline } from './a11y-baseline';
 
 // Hauptseiten + je eine prosa-lastige Detailseite (deckt .prose-Kontrast ab).
-const PAGES = ['/', '/about', '/projects', '/blog', '/guides', '/blog/servarr-setup', '/guides/servarr-suite'];
+const PAGES = ['/', '/about', '/projects', '/blog', '/guides', '/blog/homelab-sso-pangolin-authentik', '/guides/backup-konzept-3-2-1'];
 
 // Gate-Schwelle: nur echte Blocker zählen.
 const BLOCKING_IMPACTS = ['critical', 'serious'];

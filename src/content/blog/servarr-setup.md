@@ -7,7 +7,7 @@ tags:
   - servarr
   - docker
   - homelab
-draft: false
+draft: true
 ---
 
 > **Hinweis:** Dieser Beitrag behandelt ausschließlich Aufbau und Automatisierung eines

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-// Alle veröffentlichten Case Studies (Cortex/MCP-Stack 2026-10 entfernt, Cortex steht im Blogpost ki-setup-drei-anlaeufe).
-const SLUGS = ['mediastack', 'netzwerk-upgrade', 'firewall', 'ccna-lernplattform', 'dns-schulung'];
+// Alle veröffentlichten Case Studies (Cortex/MCP-Stack 2026-10 entfernt, Cortex steht im Blogpost ki-setup-drei-anlaeufe; Mediastack 2026-12 zurückgezogen).
+const SLUGS = ['netzwerk-upgrade', 'firewall', 'ccna-lernplattform', 'dns-schulung'];
 const BASE = 'https://vugas.de';
 
 for (const slug of SLUGS) for (const prefix of ['', '/en']) {
@@ -12,6 +12,11 @@ for (const slug of SLUGS) for (const prefix of ['', '/en']) {
 
     // build-time Mermaid -> inline-SVG vorhanden
     await expect(page.locator('article svg').first()).toBeVisible();
+
+    // Beschriftungen an den Pfeilen sind deckend hinterlegt, sonst läuft die Linie durch den Text
+    const labels = await page.locator('article svg .edgeLabel rect').evaluateAll(els =>
+      els.map(el => getComputedStyle(el)).map(s => `${s.fill} ${s.opacity}`));
+    expect([...new Set(labels)]).toEqual(['rgb(21, 16, 31) 1']);
 
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
     expect(canonical).toBe(`${BASE}${prefix}/projects/${slug}/`);
@@ -47,7 +52,7 @@ test('Projekt-Cards verlinken auf die Detailseiten', async ({ page }) => {
   );
   expect(hrefs).toEqual(
     expect.arrayContaining([
-      '/projects/mediastack', '/projects/netzwerk-upgrade', '/projects/firewall',
+      '/projects/netzwerk-upgrade', '/projects/firewall',
       '/projects/ccna-lernplattform', '/projects/minecraft-modpack',
     ]),
   );

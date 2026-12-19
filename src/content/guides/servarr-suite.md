@@ -9,7 +9,7 @@ tags:
   - docker
 series: ''
 order: null
-draft: false
+draft: true
 ---
 
 > **Hinweis:** Diese Anleitung behandelt ausschließlich Aufbau und Automatisierung eines

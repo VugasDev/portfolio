@@ -9,7 +9,7 @@ tags:
   - docker
 series: ''
 order: null
-draft: false
+draft: true
 ---
 
 > **Note:** This guide only covers building and automating a media server for content you created

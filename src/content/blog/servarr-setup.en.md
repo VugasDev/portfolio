@@ -7,7 +7,7 @@ tags:
   - servarr
   - docker
   - homelab
-draft: false
+draft: true
 ---
 
 > **Note:** This post only covers building and automating a media server for content you
