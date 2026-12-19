@@ -196,7 +196,7 @@ sofortigem Rückfallnetz:
    `configctl filter reload`, und im Live-`pfctl` gegengeprüft, dass die Regel wirklich greift.
 3. **DNS:** Und hier noch eine Überraschung. Der Wildcard `*.vugas.de` war gar kein A-Record,
    sondern ein CNAME auf den Dedicated. Also auf einen A-Record mit meiner Heim-IP umgestellt.
-   Prompt zeigten einige interne Dienste trotzdem noch auf den alten Server: Sie hatten **eigene,
+   Prompt zeigten einige Dienste trotzdem noch auf den alten Server: Sie hatten **eigene,
    spezifische** Records, die den Wildcard überschrieben. Die mussten einzeln mit.
 
 Weil meine Heim-IP dynamisch ist, war der letzte Schliff, den DDNS-Updater zu erweitern: Er

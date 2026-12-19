@@ -195,7 +195,7 @@ immediate safety net:
    applies.
 3. **DNS:** And here came one more surprise. The wildcard `*.vugas.de` wasn't an A record at all,
    but a CNAME to the dedicated server. So I switched it to an A record with my home IP. Even so,
-   some internal services promptly still pointed to the old server: they had **their own, specific**
+   some services promptly still pointed to the old server: they had **their own, specific**
    records that overrode the wildcard. Those had to be moved one by one.
 
 Because my home IP is dynamic, the final touch was extending the DDNS updater: besides the
