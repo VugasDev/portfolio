@@ -29,7 +29,8 @@ if (!OAUTH_CLIENT_ID || !OAUTH_CLIENT_SECRET || !REDIRECT_URL || !ORIGIN) {
 }
 
 const PORT = Number(process.env.PORT) || 3000;
-const SCOPE = 'repo,user';
+// Das Repo ist öffentlich: Zugriff auf private Repos braucht das CMS nicht.
+const SCOPE = 'public_repo,read:user';
 
 // Werte landen in einem <script>-Block: "<" maskieren, damit </script> aus der Adresse ihn nicht beendet.
 const sicher = (wert) => JSON.stringify(wert).replace(/</g, '\\u003c');
