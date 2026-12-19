@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-Im Sommer hatte ich schon einmal mit YouTube-Aussetzern gekämpft. Damals waren es meine
+ Im Sommer hatte ich schon einmal mit YouTube-Aussetzern gekämpft. Damals waren es meine
 eigenen [AAAA-Regeln in AdGuard](/blog/youtube-aussetzer-adguard). Die Regeln waren raus,
 die Sache für mich erledigt. Bis die Symptome im Herbst wiederkamen, fast wortgleich.
 
