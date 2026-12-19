@@ -7,5 +7,5 @@ tags:
   - "ocr"
   - "rag"
   - "docker"
-status: "in Arbeit"
+status: "aktiv"
 ---

@@ -34,13 +34,13 @@ genau da fing das Lehrgeld an.
 ## Falle 1: Statische Checks lügen bei Rhino
 
 KubeJS läuft auf **Rhino**, nicht auf Node. Ich hatte meine Skripte mit `node --check`
-abgesichert — grünes Licht. Im Spiel ließen sich die Bohrköpfe trotzdem \*\*nicht in die Maschine
-einsetzen\*\*. Mit KI-Unterstützung habe ich mir das KubeJS-Server-Log angesehen, und da stand
+abgesichert — grünes Licht. Im Spiel ließen sich die Bohrköpfe trotzdem **nicht in die Maschine
+einsetzen**. Mit KI-Unterstützung habe ich mir das KubeJS-Server-Log angesehen, und da stand
 ein harter Syntaxfehler genau in dem Skript, das die Bohrköpfe dem COE-Tag hinzufügt.
 
 Die Ursache: ich hatte den **Spread-Operator** (`[a, b, ...rest]`) und `Object.values()`
-verwendet. Node frisst das anstandslos — Rhino wirft einen Syntaxfehler und \*\*verwirft die
-ganze Datei\*\*. Dadurch landeten die Köpfe nie im Tag `createoreexcavation:drills`, und die
+verwendet. Node frisst das anstandslos — Rhino wirft einen Syntaxfehler und **verwirft die
+ganze Datei**. Dadurch landeten die Köpfe nie im Tag `createoreexcavation:drills`, und die
 Maschine lehnte sie ab. Ein einziger zu moderner Sprachausdruck, und ein komplettes Feature
 war tot.
 
