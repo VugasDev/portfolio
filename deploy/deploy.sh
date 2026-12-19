@@ -16,6 +16,10 @@ if [[ ! -f "$TRIGGER" ]]; then
   exit 0
 fi
 
+# Build-Cache begrenzen. Jedes neue node:22-Image legt rund 3 GB dazu, ohne Grenze läuft die Platte voll.
+# Steht vor der ersten Logzeile, weil auf einer vollen Platte schon das Schreiben ins Log scheitert.
+docker builder prune --force --max-used-space 5gb || echo "Build-Cache konnte nicht begrenzt werden" >&2
+
 log "deploy begin — $(cat "$TRIGGER" | head -1)"
 
 # Git-Update läuft hier auf dem Host (hat SSH-Key; Repo ist privat), nicht im Container.

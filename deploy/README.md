@@ -64,6 +64,7 @@ touch /opt/portfolio/.deploy-trigger
 
 - **Trigger file stays:** deploy failed. Inspect `/opt/portfolio/deploy.log`.
 - **Webhook returns 401:** secret mismatch between GitHub + `.env`.
+- **Disk full:** `deploy.sh` trims the build cache to 5 GB before each build. To empty it completely: `docker builder prune -a -f` (the next build then takes a few minutes).
 - **nginx 502 on /webhook:** portfolio-webhook container is down → `docker compose up -d webhook`.
 
 ## Secrets
