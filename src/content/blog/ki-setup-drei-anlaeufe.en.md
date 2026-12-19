@@ -119,8 +119,8 @@ came back by a different route, as attempt 3 shows.
 
 ## Attempt 2: Three instances, one shared brain (June to September)
 
-So, back to the tool that worked: **Claude Code**, directly on my machines under WSL. The
-desktop, my personal laptop and my work laptop each ran their own installation.
+So, back to the tool that worked: **Claude Code**, directly on my machines under WSL. Each ran
+its own installation, three in total.
 
 What connected them was a **shared brain** made of text files, which had been growing in its
 own repo since March:
@@ -145,8 +145,6 @@ existed on only one machine. And the obvious fixes all failed on details:
 - **The Drive mount in WSL** regularly dropped out after running for a while ("No such
   device"), even though Drive kept running on Windows. My hourly job that mirrors the vault to
   GitHub as a backup hadn't written anything for six days because of it.
-- **The work laptop** only reaches the internet over regular HTTPS. Getting around the company
-  firewall with SSH or a VPN over port 443 was out of the question for me.
 
 ## Attempt 3: One host, one source of truth (since late September)
 
@@ -172,7 +170,7 @@ flowchart LR
     ZFS --- CH
   end
   ST <-->|"seconds"| PC["Desktop & laptop<br/>(Obsidian)"]
-  BS <-->|"1–2 min"| GD["Google Drive"] <--> AL["Work laptop"]
+  BS <-->|"1–2 min"| GD["Google Drive"]
   RS --> GD
   CC -->|"Remote Control, outbound HTTPS only"| WEB["claude.ai in the browser<br/>also on my phone"]
 ```
@@ -180,15 +178,15 @@ flowchart LR
 The rules behind it:
 
 - **There is exactly one primary copy of the vault**, a ZFS dataset with regular snapshots.
-  Everything else is a copy: Syncthing distributes changes to the machines at home within
-  seconds, and a sync with Google Drive supplies the work laptop within one to two minutes.
+  Everything else is a copy: Syncthing distributes changes to my machines within seconds, and
+  the sync with Google Drive follows within one to two minutes.
 - **No cloud drive is mounted anywhere.** If Google Drive goes down, only the sync with Drive
   goes down, not my work.
 - **There is exactly one `~/.claude`**: all chats, plugins, settings and memory in one place.
   Code repos live on fast NVMe storage, not in the sync area.
 - **Access only from the inside out.** Claude Code connects to claude.ai on its own via Remote
-  Control. I use it in the browser, from the work laptop over regular HTTPS and on the go from
-  my phone. No port is open in the homelab for this.
+  Control. I use it in the browser, and from my phone when I'm on the go. No port is open in the
+  homelab for this.
 - **Every job checks in.** After each successful run, it sets a timestamp. A watchdog checks
   every ten minutes whether one is too old and then sends me an email.
 

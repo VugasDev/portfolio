@@ -62,8 +62,8 @@ The scope decides what the app may see in your Drive. Two are relevant for rclon
 see anything else. It's also the safer choice: a leaked token only exposes the backup folder, not
 your whole Drive.
 
-**For a sync, it isn't.** As soon as other programs write to the folder too — in my case Drive for
-Desktop on my work laptop — rclone can't see their files with `drive.file`. Then you need `drive`,
+**For a sync, it isn't.** As soon as other programs write to the folder too, such as Drive for
+Desktop, rclone can't see their files with `drive.file`. Then you need `drive`,
 and the rules from step 3 apply.
 
 ## 3. Consent screen and publishing

@@ -64,8 +64,8 @@ Der Scope entscheidet, was die App in deinem Drive sehen darf. Für rclone komme
 nichts anderes zu sehen. Das ist auch die sicherere Wahl: Ein geleaktes Token gibt nur das
 Backup-Verzeichnis preis, nicht das ganze Drive.
 
-**Für einen Abgleich reicht er nicht.** Sobald auch andere Programme in den Ordner schreiben, bei
-mir Drive for Desktop auf dem Arbeitslaptop, sieht rclone mit `drive.file` deren Dateien nicht.
+**Für einen Abgleich reicht er nicht.** Sobald auch andere Programme in den Ordner schreiben, zum
+Beispiel Drive for Desktop, sieht rclone mit `drive.file` deren Dateien nicht.
 Dann braucht es `drive`, und damit gelten die Regeln aus Schritt 3.
 
 ## 3. Zustimmungsbildschirm und Veröffentlichung

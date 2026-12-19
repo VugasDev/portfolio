@@ -128,8 +128,7 @@ zurückgekommen, wie Anlauf 3 zeigt.
 ## Anlauf 2: Drei Instanzen, ein geteiltes Gehirn (Juni bis September)
 
 Also zurück zum Werkzeug, das funktioniert hat: **Claude Code**, direkt auf meinen Rechnern
-unter WSL. Auf dem Desktop, auf dem privaten Laptop und auf dem Arbeitslaptop lief je eine
-eigene Installation.
+unter WSL. Auf jedem lief eine eigene Installation, insgesamt drei.
 
 Was sie verbunden hat, war ein **gemeinsames Gehirn** aus Textdateien, das schon seit März
 in einem eigenen Repo wuchs:
@@ -158,8 +157,6 @@ alle an Details:
 - **Das Drive-Laufwerk in WSL** fiel nach längerer Laufzeit regelmäßig aus („No such
   device“), obwohl Drive unter Windows weiterlief. Mein stündlicher Job, der den Vault als
   Backup nach GitHub spiegelt, hatte deshalb seit sechs Tagen nichts mehr geschrieben.
-- **Der Arbeitslaptop** kommt nur über normales HTTPS ins Internet. Die Firmen-Firewall per
-  SSH oder VPN über Port 443 zu umgehen, kam für mich nicht infrage.
 
 ## Anlauf 3: Ein Host, eine Wahrheit (seit Ende September)
 
@@ -186,7 +183,7 @@ flowchart LR
     ZFS --- CH
   end
   ST <-->|"Sekunden"| PC["Desktop & Laptop<br/>(Obsidian)"]
-  BS <-->|"1–2 min"| GD["Google Drive"] <--> AL["Arbeitslaptop"]
+  BS <-->|"1–2 min"| GD["Google Drive"]
   RS --> GD
   CC -->|"Remote Control, nur HTTPS ausgehend"| WEB["claude.ai im Browser<br/>auch am Handy"]
 ```
@@ -194,15 +191,15 @@ flowchart LR
 Die Regeln dahinter:
 
 - **Es gibt genau eine Primärkopie des Vaults**, ein ZFS-Dataset mit regelmäßigen
-  Snapshots. Alles andere sind Kopien: Syncthing verteilt in Sekunden an die Rechner zu
-  Hause, ein Abgleich mit Google Drive versorgt den Arbeitslaptop in ein bis zwei Minuten.
+  Snapshots. Alles andere sind Kopien: Syncthing verteilt in Sekunden an meine Rechner, der
+  Abgleich mit Google Drive folgt in ein bis zwei Minuten.
 - **Nirgends wird ein Cloud-Laufwerk eingehängt.** Fällt Google Drive aus, fällt nur der
   Abgleich mit Drive aus, nicht meine Arbeit.
 - **Es gibt genau ein `~/.claude`**: alle Chats, Plugins, Einstellungen und das Gedächtnis
   an einer Stelle. Code-Repos liegen auf schneller NVMe, nicht im Sync-Bereich.
 - **Zugriff nur von innen nach außen.** Claude Code verbindet sich per Remote Control selbst
-  zu claude.ai. Ich bediene es im Browser, vom Arbeitslaptop über reguläres HTTPS und
-  unterwegs vom Handy. Im Homelab ist dafür kein Port offen.
+  zu claude.ai. Ich bediene es im Browser und unterwegs vom Handy. Im Homelab ist dafür kein
+  Port offen.
 - **Jeder Job meldet sich.** Nach jedem erfolgreichen Lauf setzt er einen Zeitstempel. Ein
   Wächter prüft alle zehn Minuten, ob einer zu alt ist, und schickt mir dann eine Mail.
 
