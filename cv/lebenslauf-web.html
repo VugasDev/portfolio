@@ -6,7 +6,7 @@
 <meta name="author" content="Lars Meykel Stuhlmacher">
 <!--
   Web-Fassung des Lebenslaufs für vugas.de/cv — bewusst OHNE Geburtsdatum, Geburtsort und
-  Telefonnummer. Inhalt entspricht dem Bewerbungs-CV (Stand Oktober 2026), Design nach
+  Telefonnummer. Stand Dezember 2026, Design nach
   bewerbung/templates/anschreiben-template.html.
   Englische Fassung: lebenslauf-web.en.html — Änderungen immer in beiden Dateien nachziehen.
   Rendern: node cv/render.mjs  → public/downloads/Lebenslauf_Lars_Stuhlmacher.pdf (+ Resume_…pdf)
@@ -52,7 +52,7 @@
 <header>
   <div>
     <h1>Lars Meykel <span>Stuhlmacher</span></h1>
-    <div class="rolle">Fachinformatiker für Systemintegration (i. A.) · Junior-Position ab Abschluss</div>
+    <div class="rolle">Fachinformatiker für Systemintegration (i. A.) · Junior-Stelle voraussichtlich ab März 2027</div>
     <div class="kontakt">
       <div>Hohe Straße 23, 47051 Duisburg</div>
       <div>lars@stuhlmacher.me</div>
@@ -66,12 +66,12 @@
 <h2>Profil</h2>
 <p>
   Angehender <span class="acc">Fachinformatiker für Systemintegration</span> (AP1: <span class="acc">87 Punkte</span>;
-  zur vorgezogenen Abschlussprüfung im Termin <span class="acc">Winter 2026/27</span> angemeldet — Vorziehen um
-  6 Monate, regulärer Vertragsablauf 08/2027) mit bereits <span class="acc">abgeschlossener IT-Ausbildung zum
+  schriftlicher Teil der <span class="acc">vorgezogenen Abschlussprüfung</span> im November 2026 abgelegt, mündlicher
+  Teil voraussichtlich Januar/Februar 2027) mit bereits <span class="acc">abgeschlossener IT-Ausbildung zum
   Staatlich geprüften Informatiker Multimedia</span> (Anwendungsentwicklung Web &amp; Games). Diese Kombination
   verbindet Administration und Anwendungsverständnis: Ich betreibe Systeme nicht nur, ich verstehe auch die Software
   darauf. Schwerpunkte: Netzwerkinfrastruktur, IT-Security, Systemadministration — privat vertieft in einem
-  self-hosted Homelab (Proxmox, OPNsense, Zero-Trust), öffentlich dokumentiert auf <a href="https://vugas.de">vugas.de</a>.
+  self-hosted Homelab (Proxmox, OPNsense, VLANs), öffentlich dokumentiert auf <a href="https://vugas.de">vugas.de</a>.
 </p>
 
 <h2>Berufserfahrung</h2>
@@ -92,7 +92,7 @@
   <div class="zeit">11/2022 – 04/2023</div>
   <div><div class="titel">Soldat, Fernmelder</div><div class="ort">Bundeswehr</div>
     <ul><li>Allgemeine Grundausbildung in Havelberg, anschließend Dienstausbildung und Spezialgrundausbildung zum Panzergrenadier</li>
-      <li>Schwerpunkt Fernmeldedienst: Aufbau und Betrieb von Funksystemen in Frontnähe, um die Verbindung zwischen Truppe und Gefechtsstand sicherzustellen</li></ul></div>
+      <li>Schwerpunkt Fernmeldedienst: Funkverbindungen zwischen Truppe und Gefechtsstand aufgebaut und betrieben</li></ul></div>
 </div>
 <div class="eintrag">
   <div class="zeit">03/2022 – 10/2022</div>
@@ -104,16 +104,18 @@
     <ul><li>Dynamische, responsive Webseiten mit HTML, CSS3, PHP und MySQL</li><li>Kundenbetreuung; Arbeitszeugnis mit Bestbewertung</li></ul></div>
 </div>
 
-<h2>Ausbildung</h2>
+<h2 class="umbruch">Ausbildung</h2>
 <div class="eintrag">
   <div class="zeit">seit 09/2026</div>
-  <div><div class="titel">Bachelor Professional in IT (IHK)</div>
-    <div class="ort">berufsbegleitend in Abendform (Di + Do, 17–22 Uhr) — ohne Auswirkung auf die Arbeitszeit</div></div>
+  <div><div class="titel">Weiterbildung zum Bachelor Professional</div>
+    <div class="ort">berufsbegleitend in Abendform am Berufskolleg (Di + Do, 17–22 Uhr) — ohne Auswirkung auf die Arbeitszeit</div></div>
 </div>
 <div class="eintrag">
   <div class="zeit">09/2024 – vsl. Winter 2026/27</div>
   <div><div class="titel">Fachinformatiker Systemintegration <span class="badge">AP1: 87 Punkte</span></div>
-    <div class="ort">UFP Deutschland GmbH / Berufskolleg Uerdingen, Krefeld — zur vorgezogenen Abschlussprüfung Winter 2026/27 angemeldet, Vorziehen um 6 Monate (regulär bis 08/2027)</div></div>
+    <div class="ort">UFP Deutschland GmbH / Berufskolleg Uerdingen, Krefeld — Vertrag regulär bis 08/2027</div>
+    <ul><li>Vorgezogene Abschlussprüfung, schriftlicher Teil im November 2026, <b>vorläufige Ergebnisse</b>: Konzeption und Administration 94, Netzwerke 81, Wirtschafts- und Sozialkunde 89 Punkte</li>
+      <li>Mündlicher Teil voraussichtlich Januar/Februar 2027</li></ul></div>
 </div>
 <div class="eintrag">
   <div class="zeit">10/2018 – 07/2021</div>
@@ -124,17 +126,17 @@
 <h2>Fähigkeiten</h2>
 <dl class="faehig">
   <dt>Infrastruktur</dt><dd>Proxmox VE, Docker / Docker Compose, Linux (Debian), Windows Server, Active Directory</dd>
-  <dt>Netzwerk &amp; Security</dt><dd>OPNsense, VLANs (802.1Q), Zero-Trust-Firewalling, IPsec-VPN, DNS/DHCP, fail2ban, Backup-Strategien (3-2-1, restic)</dd>
+  <dt>Netzwerk &amp; Security</dt><dd>OPNsense, VLANs (802.1Q), Netztrennung mit Default-Deny, VPN (IPsec, WireGuard), DNS/DHCP, CrowdSec, Backup-Strategien (3-2-1, restic)</dd>
   <dt>Entwicklung</dt><dd>PHP, C#, SQL, Bash, VBA (Access), PowerShell (Ausbildungs- und Berufspraxis); Python &amp; TypeScript lesend und analysierend</dd>
   <dt>Tools &amp; Methoden</dt><dd>Git/GitHub, CI/CD (Webhook-Deploys), technische Dokumentation, KI-gestützte Workflows (Ollama, Claude) — inkl. Review und Gegenprüfung der Ergebnisse</dd>
 </dl>
 
 <h2>Homelab &amp; Projekte <small>— dokumentiert auf vugas.de</small></h2>
 <ul>
-  <li><b>Zero-Trust-Netzwerk:</b> OPNsense-Firewall, 6 VLANs, Default-Deny, erzwungener DNS — API-gestützt auditiert</li>
+  <li><b>Segmentiertes Netzwerk:</b> OPNsense-Firewall, 6 VLANs, Default-Deny, Umleitung von DNS auf den eigenen Resolver — API-gestützt auditiert</li>
   <li><b>Self-hosted Dienste:</b> Vaultwarden, Paperless-ngx mit RAG-Chatbot, Jellyfin-Medienstack (Docker auf Proxmox)</li>
-  <li><b>Backup nach 3-2-1:</b> restic + rclone-crypt offsite, automatisierte monatliche Restore-Tests</li>
-  <li><b>MCP-Server für die Proxmox-VE-API:</b> 88 Tools über 8 Module — von mir spezifiziert, KI-gestützt umgesetzt und reviewt; öffentlich auf github.com/VugasDev/mcp-proxmox</li>
+  <li><b>Backup nach 3-2-1:</b> restic + rclone-crypt offsite, monatlicher automatischer Restore-Test des Passwort-Managers, Wiederherstellung aus der Offsite-Kopie im Dezember 2026 geprobt</li>
+  <li><b>DNS-Schulung als Praxis-Lab:</b> sieben eingebaute Fehler in einem Docker-Lab, 27 Teilnehmende in sieben Teams, bewertet mit 1+</li>
 </ul>
 
 <div class="zwei">
@@ -142,7 +144,7 @@
     <h2>Zertifikate</h2>
     <ul>
       <li><b>KMK-Fremdsprachenzertifikat Englisch C1</b> — bestanden (mündlich 30/30, schriftlich 92/100)</li>
-      <li><b>Cisco CCNA</b> — in Vorbereitung</li>
+      <li><b>Cisco Networking Academy</b> — CCNA1 – Introduction to Networks, abgeschlossen</li>
     </ul>
   </div>
   <div>
@@ -154,7 +156,7 @@
   </div>
 </div>
 
-<div class="fuss"><span>Duisburg, Oktober 2026</span><span>Lars Meykel Stuhlmacher</span></div>
+<div class="fuss"><span>Duisburg, Dezember 2026</span><span>Lars Meykel Stuhlmacher</span></div>
 
 </body>
 </html>

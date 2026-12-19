@@ -26,11 +26,16 @@ type Competence = { area: string; text: string; proofs: Proof[] };
 
 const competencesDe: Competence[] = [
   {
+    area: 'Praxis im Ausbildungsbetrieb',
+    text: 'Seit September 2024 administriere ich bei der UFP Deutschland GmbH Active Directory, konfiguriere die Firewall und betreue Anwender direkt im Tagesgeschäft.',
+    proofs: [],
+  },
+  {
     area: 'Netzwerk & Security',
-    text: 'OPNsense mit sechs VLANs und Default-Deny: Jede Zone sieht nur, was explizit erlaubt ist. DNS ist erzwungen, Inter-VLAN-Zugriffe sind dokumentiert.',
+    text: 'OPNsense mit sechs VLANs: Jede Zone erreicht über IPv4 nur, was ausdrücklich erlaubt ist. Klassische DNS-Anfragen leitet die Firewall auf den eigenen Resolver um, Ausnahmen zwischen den Netzen sind dokumentiert.',
     proofs: [
-      { href: '/projects/firewall', label: 'Zero-Trust-Firewall' },
-      { href: '/guides/vlan-zero-trust-opnsense', label: 'Guide: VLANs & Zero Trust' },
+      { href: '/projects/firewall', label: 'Firewall mit Netztrennung' },
+      { href: '/guides/vlan-zero-trust-opnsense', label: 'Guide: VLANs und Default-Deny' },
     ],
   },
   {
@@ -43,7 +48,7 @@ const competencesDe: Competence[] = [
   },
   {
     area: 'Backup & Wiederherstellung',
-    text: '3-2-1-Prinzip mit verschlüsseltem Offsite-Backup (restic) und automatisierten monatlichen Restore-Tests. Ein Backup zählt erst, wenn das Zurückspielen geprobt ist.',
+    text: '3-2-1-Prinzip mit verschlüsselter Offsite-Kopie. Der Restore-Test des Passwort-Managers läuft monatlich automatisch. Im Dezember 2026 habe ich die Wiederherstellung allein aus der Offsite-Kopie geprobt.',
     proofs: [
       { href: '/guides/backup-konzept-3-2-1', label: 'Guide: Backup-Konzept 3-2-1' },
     ],
@@ -71,15 +76,25 @@ const competencesDe: Competence[] = [
       { href: '/projects/ccna-lernplattform', label: 'CCNA-Lernplattform' },
     ],
   },
+  {
+    area: 'Zertifikate',
+    text: 'Cisco Networking Academy: CCNA1 – Introduction to Networks, abgeschlossen. KMK-Fremdsprachenzertifikat Englisch auf Niveau C1.',
+    proofs: [],
+  },
 ];
 
 const competencesEn: Competence[] = [
   {
+    area: 'Hands-on work at my training company',
+    text: 'Since September 2024 I have been administering Active Directory at UFP Deutschland GmbH, configuring the firewall and supporting users directly in day-to-day operations.',
+    proofs: [],
+  },
+  {
     area: 'Networking & security',
-    text: 'OPNsense with six VLANs and default deny: each zone sees only what is explicitly allowed. DNS is enforced, inter-VLAN access is documented.',
+    text: 'OPNsense with six VLANs: over IPv4, each zone only reaches what is explicitly allowed. The firewall redirects classic DNS queries to my own resolver, and exceptions between the networks are documented.',
     proofs: [
-      { href: '/projects/firewall', label: 'Zero-trust firewall' },
-      { href: '/guides/vlan-zero-trust-opnsense', label: 'Guide: VLANs & zero trust' },
+      { href: '/projects/firewall', label: 'Firewall with network segmentation' },
+      { href: '/guides/vlan-zero-trust-opnsense', label: 'Guide: VLANs and default deny' },
     ],
   },
   {
@@ -92,7 +107,7 @@ const competencesEn: Competence[] = [
   },
   {
     area: 'Backup & recovery',
-    text: '3-2-1 principle with encrypted off-site backup (restic) and automated monthly restore tests. A backup only counts once restoring it has been rehearsed.',
+    text: '3-2-1 principle with an encrypted off-site copy. The restore test for the password manager runs automatically every month. In December 2026 I rehearsed a recovery using nothing but the off-site copy.',
     proofs: [
       { href: '/guides/backup-konzept-3-2-1', label: 'Guide: 3-2-1 backup concept' },
     ],
@@ -120,6 +135,11 @@ const competencesEn: Competence[] = [
       { href: '/projects/ccna-lernplattform', label: 'CCNA learning platform' },
     ],
   },
+  {
+    area: 'Certificates',
+    text: 'Cisco Networking Academy: CCNA1 – Introduction to Networks, completed. KMK foreign language certificate in English, level C1.',
+    proofs: [],
+  },
 ];
 
 const competences = (en ? competencesEn : competencesDe).map(c => ({
@@ -129,43 +149,46 @@ const competences = (en ? competencesEn : competencesDe).map(c => ({
 
 const facts = en
   ? [
-      { value: '87', unit: '/100', label: 'Intermediate exam (IHK, Part 1)' },
-      { value: '1+', unit: '', label: 'Grade for the DNS training' },
+      { value: '87', unit: '/100', label: 'Final exam, part 1 (IHK)' },
+      { value: '94', unit: '/100', label: 'Final exam, part 2, written: IT system design and administration. Networks 81, economics and social studies 89 (provisional results)' },
       { value: 'C1', unit: '', label: 'English, KMK-certified (oral 30/30)' },
-      { value: '26/27', unit: '', label: 'Final exam in winter, brought forward by 6 months' },
+      { value: '03/2027', unit: '', label: 'Expected availability' },
     ]
   : [
       { value: '87', unit: 'Punkte', label: 'Abschlussprüfung Teil 1 (IHK)' },
-      { value: '1+', unit: '', label: 'Note für die DNS-Schulung' },
+      { value: '94', unit: 'Punkte', label: 'Abschlussprüfung Teil 2, Konzeption und Administration. Netzwerke 81, Wirtschafts- und Sozialkunde 89 (vorläufige Ergebnisse)' },
       { value: 'C1', unit: '', label: 'Englisch, KMK-zertifiziert (mündlich 30/30)' },
-      { value: '26/27', unit: '', label: 'Abschlussprüfung im Winter, um 6 Monate vorgezogen' },
+      { value: '03/2027', unit: '', label: 'voraussichtlich verfügbar' },
     ];
 
 const stations = en
   ? [
-      { when: 'since 09/2026', what: 'Bachelor Professional in IT (IHK)', where: 'part-time, evenings' },
+      { when: 'since 09/2026', what: 'Further training towards the Bachelor Professional', where: 'part-time, evenings at a vocational college' },
       { when: 'since 09/2024', what: 'Apprenticeship: IT specialist for system integration', where: 'UFP Deutschland GmbH · Berufskolleg Uerdingen' },
       { when: '07–12/2023', what: 'Fraud Analyst', where: 'TARGO Dienstleistungs GmbH' },
       { when: '11/2022–04/2023', what: 'Soldier, signaller', where: 'German Armed Forces (Bundeswehr)' },
+      { when: '03–10/2022', what: 'Production assistant', where: 'Finke Formenbau GmbH · Finke Anwendungstechnik GmbH' },
       { when: '06–10/2021', what: 'Web developer', where: 'Qwellcode GmbH' },
       { when: '2018–2021', what: 'State-certified computer scientist, multimedia', where: 'b.i.b. International College' },
     ]
   : [
-      { when: 'seit 09/2026', what: 'Bachelor Professional in IT (IHK)', where: 'berufsbegleitend, abends' },
+      { when: 'seit 09/2026', what: 'Weiterbildung zum Bachelor Professional', where: 'berufsbegleitend, abends am Berufskolleg' },
       { when: 'seit 09/2024', what: 'Ausbildung Fachinformatiker Systemintegration', where: 'UFP Deutschland GmbH · Berufskolleg Uerdingen' },
       { when: '07–12/2023', what: 'Fraud Analyst', where: 'TARGO Dienstleistungs GmbH' },
       { when: '11/2022–04/2023', what: 'Soldat, Fernmelder', where: 'Bundeswehr' },
+      { when: '03–10/2022', what: 'Produktionshelfer', where: 'Finke Formenbau GmbH · Finke Anwendungstechnik GmbH' },
       { when: '06–10/2021', what: 'Webentwickler', where: 'Qwellcode GmbH' },
       { when: '2018–2021', what: 'Staatlich geprüfter Informatiker Multimedia', where: 'b.i.b. International College' },
     ];
 
 const cvHref = en ? '/downloads/Resume_Lars_Stuhlmacher.pdf' : '/downloads/Lebenslauf_Lars_Stuhlmacher.pdf';
-const mail = 'contact@vugas.de';
+// Dieselbe Adresse wie im Lebenslauf und in den Bewerbungen.
+const mail = 'lars@stuhlmacher.me';
 ---
 
 
 <BaseLayout
-  title={en ? 'For employers' : 'Für Arbeitgeber'}
+  title={en ? 'Lars Stuhlmacher: System Administration and Networking' : 'Lars Stuhlmacher: Systemadministration und Netzwerk'}
   description={en
     ? 'Lars Meykel Stuhlmacher, apprentice IT specialist for system integration: profile, evidence from the homelab and résumé to download.'
     : 'Lars Meykel Stuhlmacher, angehender Fachinformatiker für Systemintegration: Profil, Belege aus dem Homelab und Lebenslauf zum Download.'}
@@ -179,14 +202,19 @@ const mail = 'contact@vugas.de';
     <p class="text-(--color-text-soft) text-[0.98rem] leading-[1.65] max-w-[62ch] mt-6"
        style="font-family: var(--font-sans)">
       {en
-        ? <>I’m Lars, an apprentice IT specialist for system integration from Duisburg, Germany. I’m
-            taking my final exam early, in winter 2026/27, and from then on I’m looking for a junior
-            position in system administration, with a focus on networking and IT security.
-            Everything I claim here is linked on this page and can be verified.</>
-        : <>Ich bin Lars, angehender Fachinformatiker für Systemintegration aus Duisburg. Die
-            Abschlussprüfung lege ich vorgezogen im Winter 2026/27 ab und suche ab dann eine
-            Junior-Position in der Systemadministration, mit Schwerpunkt Netzwerk und IT-Security.
-            Alles, was ich hier behaupte, ist auf dieser Seite verlinkt und nachprüfbar.</>}
+        ? <>I’m Lars Stuhlmacher, an apprentice IT specialist for system integration based in
+            Duisburg, Germany. From around March 2027 I’m looking for a junior role in system
+            administration with a focus on networking and IT security, within about 50 km of
+            Duisburg, in the private or public sector. I sat the written part of my early final exam in November 2026; the oral part
+            is expected in January or February 2027. Most of the skills below link to examples, and
+            I’m happy to send certificates.</>
+        : <>Ich bin Lars Stuhlmacher, angehender Fachinformatiker für Systemintegration aus Duisburg.
+            Voraussichtlich ab März 2027 suche ich eine Junior-Stelle in der Systemadministration mit
+            Schwerpunkt Netzwerk und IT-Security, im Umkreis von etwa 50 km um Duisburg, in einem
+            Unternehmen oder im öffentlichen Dienst. Den schriftlichen Teil der vorgezogenen
+            Abschlussprüfung habe ich im November 2026 abgelegt, der mündliche folgt voraussichtlich
+            im Januar oder Februar 2027. Zu den meisten Fähigkeiten unten verlinke ich Beispiele,
+            Zeugnisse schicke ich gern zu.</>}
     </p>
     <div class="flex flex-wrap gap-3 mt-8">
       <a href={cvHref} download class="btn btn-primary">{en ? 'Résumé (PDF)' : 'Lebenslauf (PDF)'}</a>
@@ -199,7 +227,7 @@ const mail = 'contact@vugas.de';
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
       {facts.map(f => (
         <div class="card">
-          <div style="font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; color: var(--color-text);">
+          <div style="font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 7vw, 2rem); line-height: 1; color: var(--color-text);">
             {f.value}{f.unit && <span class="text-(--color-text-soft)" style="font-size: 0.9rem; font-weight: 500;"> {f.unit}</span>}
           </div>
           <div class="text-(--color-text-soft) text-[0.8rem] leading-snug mt-3" style="font-family: var(--font-sans)">{f.label}</div>
@@ -209,7 +237,7 @@ const mail = 'contact@vugas.de';
   </section>
 
   <section class="pt-14">
-    <div class="rule mb-6"><span>{en ? 'What I bring — with evidence' : 'Was ich mitbringe — mit Beleg'}</span></div>
+    <div class="rule mb-6"><span>{en ? 'What I bring' : 'Was ich mitbringe'}</span></div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {competences.map(c => (
         <div class="card">
@@ -252,7 +280,7 @@ const mail = 'contact@vugas.de';
             available for direct download.
           </p>
           <p>
-            I’m happy to send certificates and references on request (result of the intermediate exam,
+            I’m happy to send certificates and references on request (result of part 1 of the final exam,
             KMK language certificate, vocational school and employer references — originals in
             German): <a href={`mailto:${mail}?subject=Request%20for%20application%20documents`} class="text-(--color-accent)">{mail}</a>.
           </p>

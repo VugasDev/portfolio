@@ -17,15 +17,14 @@ export function bothLangs(path: string): { lang: Lang; href: string }[] {
   return [{ lang: 'de', href: path }, { lang: 'en', href: path === '/' ? '/en/' : localePath('en', path) }];
 }
 
-const statusEn: Record<string, string> = {
-  aktiv: 'active',
-  'in Arbeit': 'in progress',
-  Planung: 'planned',
-  archiviert: 'archived',
+// Im Schema und im CMS heißt der letzte Status „archiviert“, auf der Seite steht „abgeschlossen“.
+const statusText: Record<Lang, Record<string, string>> = {
+  de: { archiviert: 'abgeschlossen' },
+  en: { aktiv: 'active', 'in Arbeit': 'in progress', Planung: 'planned', archiviert: 'completed' },
 };
 
 export function statusLabel(value: string, lang: Lang): string {
-  return lang === 'en' ? statusEn[value] ?? value : value;
+  return statusText[lang][value] ?? value;
 }
 
 export function formatDate(date: Date, lang: Lang, opts: Intl.DateTimeFormatOptions): string {
@@ -48,7 +47,7 @@ export const t = {
     blogDescription: 'Posts über Homelab, Self-Hosting und AI Agents.',
     blogLead: 'Was funktioniert, was nicht, und warum. Manchmal ein Sprint, manchmal ein Essay.',
     guidesDescription: 'Anleitungen für Self-Hosting, Homelab und AI.',
-    guidesLead: 'Anleitungen zu Setups, die ich selbst betreibe — getestet, dokumentiert, reproduzierbar.',
+    guidesLead: 'Anleitungen aus meinem Homelab, dokumentiert zum Nachbauen.',
     chapters: 'Kapitel',
     chapter: 'Kapitel',
     indexSwitch: 'English version',
@@ -58,7 +57,7 @@ export const t = {
     blogDescription: 'Posts about homelab, self-hosting and AI agents.',
     blogLead: 'What works, what doesn’t, and why. Sometimes a sprint, sometimes an essay.',
     guidesDescription: 'Guides for self-hosting, homelab and AI.',
-    guidesLead: 'Guides to setups I run myself — tested, documented, reproducible.',
+    guidesLead: 'Guides from my homelab, documented so you can rebuild them.',
     chapters: 'Chapters',
     chapter: 'Chapter',
     indexSwitch: 'Deutsche Fassung',

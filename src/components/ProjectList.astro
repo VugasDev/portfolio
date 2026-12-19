@@ -15,15 +15,15 @@ const groups = [
   { key: 'aktiv',      label: 'ACTIVE',     items: byStatus('aktiv') },
   { key: 'inarbeit',   label: 'IN-PROGRESS', items: byStatus('in Arbeit') },
   { key: 'Planung',    label: 'PLANNED',    items: byStatus('Planung') },
-  { key: 'archiviert', label: 'ARCHIVED',   items: byStatus('archiviert') },
+  { key: 'archiviert', label: 'COMPLETED',  items: byStatus('archiviert') },
 ];
 ---
 
 <BaseLayout
   title={en ? 'Projects' : 'Projekte'}
   description={en
-    ? 'All homelab projects — Proxmox, Docker, AI agents and more.'
-    : 'Alle Homelab-Projekte — Proxmox, Docker, AI Agents und mehr.'}
+    ? 'All homelab projects — Proxmox, Docker, OPNsense and more.'
+    : 'Alle Homelab-Projekte — Proxmox, Docker, OPNsense und mehr.'}
   lang={lang}
   alternates={bothLangs('/projects/')}
 >
@@ -38,10 +38,10 @@ const groups = [
         <p class="rise rise-3 text-(--color-text-soft) text-[0.98rem] leading-[1.65] max-w-[62ch] mt-8"
            style="font-family: var(--font-sans)">
           {en
-            ? <>From VLAN segmentation to my own AI stack &mdash; every project is planned, built and
-                run in production in the homelab.</>
-            : <>Von der VLAN-Segmentierung bis zum eigenen AI-Stack &mdash; jedes Projekt wird im
-                Homelab geplant, gebaut und produktiv betrieben.</>}
+            ? <>What runs in my homelab, what I&rsquo;ve tried out and what I&rsquo;ve switched off
+                again.</>
+            : <>Was in meinem Homelab l&auml;uft, was ich ausprobiert und was ich wieder abgeschaltet
+                habe.</>}
         </p>
       </div>
       <aside class="col-span-12 md:col-span-3 md:pt-2">

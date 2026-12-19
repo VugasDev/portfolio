@@ -6,7 +6,7 @@
 <meta name="author" content="Lars Meykel Stuhlmacher">
 <!--
   English web version of the résumé for vugas.de/en/cv — deliberately WITHOUT date of birth,
-  place of birth and phone number. Content mirrors lebenslauf-web.html (as of October 2026);
+  place of birth and phone number. Content mirrors lebenslauf-web.html (as of December 2026);
   change both files together.
   Render: node cv/render.mjs  → public/downloads/Resume_Lars_Stuhlmacher.pdf
 -->
@@ -51,7 +51,7 @@
 <header>
   <div>
     <h1>Lars Meykel <span>Stuhlmacher</span></h1>
-    <div class="rolle">IT Specialist for System Integration (apprentice) · Junior position after graduation</div>
+    <div class="rolle">IT Specialist for System Integration (apprentice) · Looking for a junior role from around March 2027</div>
     <div class="kontakt">
       <div>Hohe Straße 23, 47051 Duisburg, Germany</div>
       <div>lars@stuhlmacher.me</div>
@@ -64,13 +64,13 @@
 
 <h2>Profile</h2>
 <p>
-  Apprentice <span class="acc">IT specialist for system integration</span> (intermediate exam: <span class="acc">87/100</span>;
-  registered for the early final exam in <span class="acc">winter 2026/27</span> — brought forward by 6 months, regular
-  end of contract 08/2027) with a <span class="acc">completed first IT qualification as a state-certified computer
+  Apprentice <span class="acc">IT specialist for system integration</span> (final exam part 1: <span class="acc">87/100</span>;
+  <span class="acc">part 2 brought forward</span>: written papers taken in November 2026, oral part expected in
+  January/February 2027) with a <span class="acc">completed first IT qualification as a state-certified computer
   scientist in multimedia</span> (application development for web &amp; games). This combination brings together
   administration and an understanding of applications: I don’t just run systems, I also understand the software on
   them. Focus areas: network infrastructure, IT security, system administration — deepened privately in a self-hosted
-  homelab (Proxmox, OPNsense, zero trust), publicly documented on <a href="https://vugas.de/en/">vugas.de</a>.
+  homelab (Proxmox, OPNsense, VLANs), publicly documented on <a href="https://vugas.de/en/">vugas.de</a>.
 </p>
 
 <h2>Work experience</h2>
@@ -91,7 +91,7 @@
   <div class="zeit">11/2022 – 04/2023</div>
   <div><div class="titel">Soldier, Signaller</div><div class="ort">German Armed Forces (Bundeswehr)</div>
     <ul><li>Basic training in Havelberg, followed by service training and specialist basic training as an armoured infantryman</li>
-      <li>Focus on signals: setting up and operating radio systems near the front line to keep the connection between troops and command post</li></ul></div>
+      <li>Focus on signals: set up and operated radio links between troops and command post</li></ul></div>
 </div>
 <div class="eintrag">
   <div class="zeit">03/2022 – 10/2022</div>
@@ -103,16 +103,18 @@
     <ul><li>Dynamic, responsive websites with HTML, CSS3, PHP and MySQL</li><li>Customer support; employer reference with the top rating</li></ul></div>
 </div>
 
-<h2>Education</h2>
+<h2 class="umbruch">Education</h2>
 <div class="eintrag">
   <div class="zeit">since 09/2026</div>
-  <div><div class="titel">Bachelor Professional in IT (IHK)</div>
-    <div class="ort">part-time evening programme (Tue + Thu, 5–10 pm) — no impact on working hours</div></div>
+  <div><div class="titel">Further training towards the Bachelor Professional</div>
+    <div class="ort">part-time evening programme at a vocational college (Tue + Thu, 5–10 pm) — no impact on working hours</div></div>
 </div>
 <div class="eintrag">
   <div class="zeit">09/2024 – exp. winter 2026/27</div>
-  <div><div class="titel">IT Specialist for System Integration <span class="badge">Intermediate exam: 87/100</span></div>
-    <div class="ort">UFP Deutschland GmbH / Berufskolleg Uerdingen, Krefeld — registered for the early final exam in winter 2026/27, brought forward by 6 months (regularly until 08/2027)</div></div>
+  <div><div class="titel">IT Specialist for System Integration <span class="badge">Final exam part 1: 87/100</span></div>
+    <div class="ort">UFP Deutschland GmbH / Berufskolleg Uerdingen, Krefeld — regular end of contract 08/2027</div>
+    <ul><li>Final exam part 2, brought forward, written papers in November 2026, <b>provisional results</b>: IT system design and administration 94, networks 81, economics and social studies 89 out of 100</li>
+      <li>Oral part expected in January/February 2027</li></ul></div>
 </div>
 <div class="eintrag">
   <div class="zeit">10/2018 – 07/2021</div>
@@ -123,17 +125,17 @@
 <h2>Skills</h2>
 <dl class="faehig">
   <dt>Infrastructure</dt><dd>Proxmox VE, Docker / Docker Compose, Linux (Debian), Windows Server, Active Directory</dd>
-  <dt>Networking &amp; security</dt><dd>OPNsense, VLANs (802.1Q), zero-trust firewalling, IPsec VPN, DNS/DHCP, fail2ban, backup strategies (3-2-1, restic)</dd>
+  <dt>Networking &amp; security</dt><dd>OPNsense, VLANs (802.1Q), network segmentation with default deny, VPN (IPsec, WireGuard), DNS/DHCP, CrowdSec, backup strategies (3-2-1, restic)</dd>
   <dt>Development</dt><dd>PHP, C#, SQL, Bash, VBA (Access), PowerShell (training and work experience); reading and analysing Python &amp; TypeScript</dd>
   <dt>Tools &amp; methods</dt><dd>Git/GitHub, CI/CD (webhook deploys), technical documentation, AI-assisted workflows (Ollama, Claude) — including review and verification of the results</dd>
 </dl>
 
 <h2>Homelab &amp; projects <small>— documented on vugas.de</small></h2>
 <ul>
-  <li><b>Zero-trust network:</b> OPNsense firewall, 6 VLANs, default deny, enforced DNS — audited via the API</li>
+  <li><b>Segmented network:</b> OPNsense firewall, 6 VLANs, default deny, DNS redirected to my own resolver — audited via the API</li>
   <li><b>Self-hosted services:</b> Vaultwarden, Paperless-ngx with a RAG chatbot, Jellyfin media stack (Docker on Proxmox)</li>
-  <li><b>3-2-1 backup:</b> restic + rclone-crypt off-site, automated monthly restore tests</li>
-  <li><b>MCP server for the Proxmox VE API:</b> 88 tools across 8 modules — specified by me, implemented with AI assistance and reviewed; public at github.com/VugasDev/mcp-proxmox</li>
+  <li><b>3-2-1 backup:</b> restic + rclone-crypt off-site, automatic monthly restore test for the password manager, recovery from the off-site copy rehearsed in December 2026</li>
+  <li><b>DNS training as a hands-on lab:</b> seven built-in faults in a Docker lab, 27 participants in seven teams, graded 1+ (top grade)</li>
 </ul>
 
 <div class="zwei">
@@ -141,7 +143,7 @@
     <h2>Certificates</h2>
     <ul>
       <li><b>KMK foreign language certificate English C1</b> — passed (oral 30/30, written 92/100)</li>
-      <li><b>Cisco CCNA</b> — in preparation</li>
+      <li><b>Cisco Networking Academy</b> — CCNA1 – Introduction to Networks, completed</li>
     </ul>
   </div>
   <div>
@@ -153,7 +155,7 @@
   </div>
 </div>
 
-<div class="fuss"><span>Duisburg, October 2026</span><span>Lars Meykel Stuhlmacher</span></div>
+<div class="fuss"><span>Duisburg, December 2026</span><span>Lars Meykel Stuhlmacher</span></div>
 
 </body>
 </html>

@@ -22,11 +22,11 @@ const STATIC_PAGES: OgEntry[] = [
   { slug: 'guides',   title: 'Guides',             kicker: 'GUIDES' },
   { slug: 'en-blog',   title: 'Notes from the Lab', kicker: 'LOG' },
   { slug: 'en-guides', title: 'Guides',             kicker: 'GUIDES' },
-  { slug: 'cv',       title: 'Auf einen Blick',    kicker: 'FÜR ARBEITGEBER' },
+  { slug: 'cv',       title: 'Lars Stuhlmacher: Systemadministration und Netzwerk', kicker: 'FÜR ARBEITGEBER' },
   { slug: 'en',          title: 'Homelab · Self-Hosting · AI Agents', kicker: 'VUGAS.DE / UNIT-01' },
   { slug: 'en-about',    title: 'Operator',      kicker: 'OPERATOR' },
   { slug: 'en-projects', title: 'What I build',  kicker: 'PROJECTS' },
-  { slug: 'en-cv',       title: 'At a glance',   kicker: 'FOR EMPLOYERS' },
+  { slug: 'en-cv',       title: 'Lars Stuhlmacher: System Administration and Networking', kicker: 'FOR EMPLOYERS' },
   { slug: 'impressum',   title: 'Impressum',   kicker: 'LEGAL' },
   { slug: 'datenschutz', title: 'Datenschutz', kicker: 'LEGAL' },
 ];

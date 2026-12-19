@@ -13,8 +13,8 @@ const copy = {
     facts: [
       ['Role',       'Fachinformatiker Systemintegration (i.&thinsp;A.)'],
       ['Ausbildung', '3. Lehrjahr &middot; AP1: 87 Pkt. &middot; Abschluss vsl. Winter 2026/27'],
-      ['Studium',    'Bachelor Professional in IT (IHK) &mdash; seit 09/2026, berufsbegleitend'],
-      ['Zertifikate','KMK-Fremdsprachenzertifikat Englisch C1 &middot; Cisco CCNA1 &ndash; Introduction to Networks (abgeschlossen)'],
+      ['Weiterbildung', 'Bachelor Professional &mdash; seit 09/2026, berufsbegleitend am Berufskolleg'],
+      ['Zertifikate','KMK-Fremdsprachenzertifikat Englisch C1 &middot; Cisco Networking Academy: CCNA1 &ndash; Introduction to Networks (abgeschlossen)'],
       ['Location',   'Duisburg, Deutschland'],
       ['Stack',      'Proxmox / Docker / OPNsense'],
       ['Contact',    'contact@vugas.de'],
@@ -23,14 +23,14 @@ const copy = {
       ['Unterlagen', 'Vollst&auml;ndige Bewerbungsunterlagen auf Anfrage'],
     ],
     nowItems: [
-      'Vorgezogene Abschlusspr&uuml;fung im Winter 2026/27, parallel der Bachelor Professional in IT',
+      'Vorgezogene Abschlusspr&uuml;fung: schriftlicher Teil abgelegt, m&uuml;ndlicher voraussichtlich Januar oder Februar 2027. Parallel die Weiterbildung zum Bachelor Professional',
       'Claude-Host: zentraler KI-Arbeitsplatz im Homelab, mit dem Obsidian-Vault als gemeinsamem Ged&auml;chtnis',
-      'Paperless reparieren und den Dokumentenbestand nachscannen',
+      'Proxmox-Cluster aus zwei Mini-PCs, damit DNS, Anmeldung und Passwort-Manager den Ausfall eines Servers &uuml;berstehen',
     ],
     builds: [
-      ['INFRA',  'Proxmox-Hypervisor, VLANs, Zero-Trust-Firewall via OPNsense, WireGuard-Fernzugang.'],
+      ['INFRA',  'Proxmox-Hypervisor, VLANs, Default-Deny-Firewall auf OPNsense, WireGuard-Fernzugang.'],
       ['MEDIA',  'Jellyfin-Medienserver mit *arr-Automatisierung &mdash; Metadaten, Untertitel (Bazarr), reproduzierbare Qualit&auml;tsprofile (Recyclarr), Hardware-Transcoding per NVENC.'],
-      ['AUTO',   'n8n-Workflows, lokale Modelle via Ollama, Claude Code und Claude API f&uuml;r komplexere Aufgaben.'],
+      ['AUTO',   'Eigene Skripte und systemd-Timer, lokale Modelle via Ollama, Claude Code f&uuml;r gr&ouml;&szlig;ere Aufgaben.'],
       ['TOOLS',  'CLI-Tools, kleine Dashboards, Automatisierung per API.'],
     ],
   },
@@ -39,9 +39,9 @@ const copy = {
     description: 'Apprentice IT specialist for system integration (final exam winter 2026/27). Who I am, what I build, how I work with AI and where I’m headed.',
     facts: [
       ['Role',       'IT specialist for system integration (apprentice)'],
-      ['Training',   '3rd year &middot; intermediate exam: 87/100 &middot; graduating winter 2026/27'],
-      ['Studies',    'Bachelor Professional in IT (IHK) &mdash; since 09/2026, part-time'],
-      ['Certificates','KMK foreign language certificate English C1 &middot; Cisco CCNA1 &ndash; Introduction to Networks (completed)'],
+      ['Training',   '3rd year &middot; final exam part 1: 87/100 &middot; graduation expected in winter 2026/27'],
+      ['Further training', 'Bachelor Professional &mdash; since 09/2026, part-time at a vocational college'],
+      ['Certificates','KMK foreign language certificate English C1 &middot; Cisco Networking Academy: CCNA1 &ndash; Introduction to Networks (completed)'],
       ['Location',   'Duisburg, Germany'],
       ['Stack',      'Proxmox / Docker / OPNsense'],
       ['Contact',    'contact@vugas.de'],
@@ -50,14 +50,14 @@ const copy = {
       ['Documents',  'Full application documents on request'],
     ],
     nowItems: [
-      'Early final exam in winter 2026/27, alongside the Bachelor Professional in IT',
+      'Early final exam: written part taken, oral part expected in January or February 2027. Alongside it, further training towards the Bachelor Professional',
       'Claude host: a central AI workstation in the homelab, with the Obsidian vault as shared memory',
-      'Repairing Paperless and re-scanning the document archive',
+      'A Proxmox cluster of two mini PCs, so that DNS, sign-in and the password manager survive the failure of one server',
     ],
     builds: [
-      ['INFRA',  'Proxmox hypervisor, VLANs, zero-trust firewall with OPNsense, WireGuard remote access.'],
+      ['INFRA',  'Proxmox hypervisor, VLANs, default-deny firewall on OPNsense, WireGuard remote access.'],
       ['MEDIA',  'Jellyfin media server with *arr automation &mdash; metadata, subtitles (Bazarr), reproducible quality profiles (Recyclarr), hardware transcoding via NVENC.'],
-      ['AUTO',   'n8n workflows, local models via Ollama, Claude Code and the Claude API for more complex tasks.'],
+      ['AUTO',   'My own scripts and systemd timers, local models via Ollama, Claude Code for larger tasks.'],
       ['TOOLS',  'CLI tools, small dashboards, automation via APIs.'],
     ],
   },
@@ -81,17 +81,17 @@ const { facts, nowItems, builds } = copy;
             ? <>After completing a first IT qualification as a state-certified computer scientist in
                 multimedia (application development for web &amp; games), I&rsquo;m currently doing my
                 second apprenticeship: IT specialist for system integration (3rd&nbsp;year, early final
-                exam in winter 2026/27) &mdash; administration and development from one source. Since
-                September 2026, I&rsquo;ve also been studying part-time for the Bachelor Professional in IT,
+                exam in winter 2026/27). I don&rsquo;t just run systems, I also understand the software on them. Since
+                September 2026, I&rsquo;ve also been working towards the Bachelor Professional part-time,
                 and I&rsquo;ve completed the first module of the Cisco Networking Academy (CCNA1). What I learn at work, I deepen at home: I build
                 and run my own infrastructure &mdash; from VLAN segmentation to my own AI workstation
                 &mdash; and write everything down so others can rebuild it.</>
             : <>Nach abgeschlossener IT-Ausbildung zum Staatlich gepr&uuml;ften Informatiker Multimedia
                 (Anwendungsentwicklung Web &amp; Games) mache ich aktuell meine zweite Ausbildung:
                 Fachinformatiker f&uuml;r Systemintegration (3.&nbsp;Lehrjahr, vorgezogene
-                Abschlusspr&uuml;fung im Winter 2026/27) &mdash; Administration und Entwicklung aus einer
-                Hand. Seit September 2026 studiere ich berufsbegleitend f&uuml;r den Bachelor Professional
-                in IT, und das erste Modul der Cisco Networking Academy (CCNA1) habe ich abgeschlossen. Was ich im Beruf lerne, vertiefe
+                Abschlusspr&uuml;fung im Winter 2026/27). Ich betreibe Systeme nicht nur,
+                ich verstehe auch die Software darauf. Seit September 2026 mache ich berufsbegleitend die Weiterbildung zum Bachelor
+                Professional, und das erste Modul der Cisco Networking Academy (CCNA1) habe ich abgeschlossen. Was ich im Beruf lerne, vertiefe
                 ich zuhause: Ich baue und betreibe eine eigene Infrastruktur &mdash; von der
                 VLAN-Segmentierung bis zum eigenen KI-Arbeitsplatz &mdash; und schreibe dabei alles auf,
                 damit andere es nachbauen k&ouml;nnen.</>}
@@ -161,15 +161,15 @@ const { facts, nowItems, builds } = copy;
           <p>
             {en
             ? <>To me, AI is a lever, not an autopilot. I use it to delegate work, not thinking —
-            architecture, decisions and responsibility for the result stay with me. Where possible, it
-            runs locally on my own network; I use cloud models deliberately where they make the
-            difference, without handing over my data. Neither hype nor a reflexive no: I check where AI
+            architecture, decisions and responsibility for the result stay with me. Whether a
+            local model is enough or data may go to a cloud provider is something I decide for each
+            task. Neither hype nor a reflexive no: I check where AI
             creates real value and see through the rest. That way I build more and learn faster — and
             remain the person who understands what they ship.</>
             : <>KI ist für mich ein Hebel, kein Autopilot. Ich delegiere damit Arbeit, nicht das
             Denken — Architektur, Entscheidungen und die Verantwortung fürs Ergebnis bleiben bei
-            mir. Wo es geht, läuft sie lokal im eigenen Netz; Cloud-Modelle setze ich gezielt dort
-            ein, wo sie den Unterschied machen, ohne meine Daten aus der Hand zu geben. Weder Hype
+            mir. Ob ein lokales Modell reicht oder Daten an einen Cloud-Anbieter gehen dürfen,
+            entscheide ich je Aufgabe. Weder Hype
             noch Reflex-Nein: ich prüfe, wo KI echten Wert schafft, und durchschaue den Rest. So
             baue ich mehr und lerne schneller — und bleibe die Person, die versteht, was sie
             ausliefert.</>}
@@ -216,7 +216,7 @@ const { facts, nowItems, builds } = copy;
                 a broken lab where you work it out yourself instead of a tutorial to tick off.
               </p>
               <p>
-                That&rsquo;s why the Bachelor Professional in IT is about more than deepening my technical
+                That&rsquo;s why the Bachelor Professional is about more than deepening my technical
                 knowledge for me: along the way, I want to earn my trainer qualification (AEVO) and later
                 work as a trainer for apprentices.
               </p>
@@ -237,8 +237,8 @@ const { facts, nowItems, builds } = copy;
                 ein kaputtes Lab, in dem man selbst draufkommt, statt einer Anleitung zum Abarbeiten.
               </p>
               <p>
-                Deshalb will ich mit dem Bachelor Professional in IT nicht nur mein fachliches Wissen
-                vertiefen, sondern ihn auch nutzen, um meine Ausbildereignung (AEVO) zu erwerben und
+                Deshalb will ich mit der Weiterbildung zum Bachelor Professional nicht nur mein fachliches
+                Wissen vertiefen, sondern sie auch nutzen, um meine Ausbildereignung (AEVO) zu erwerben und
                 sp&auml;ter als Ausbilder t&auml;tig zu werden.
               </p>
               <p>
