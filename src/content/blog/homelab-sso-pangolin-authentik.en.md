@@ -15,7 +15,7 @@ draft: false
 Recently, my homelab services were reachable from the outside in two ways, and both had a catch.
 The user-facing services (Jellyfin, Vaultwarden, the portfolio homepage) had been running
 directly over my home connection and a Caddy reverse proxy since the
-[ingress move](/en/blog/netzwerk-upgrade). Everything else — the \*arr suite, dashboards, admin
+[ingress move](/en/blog/netzwerk-upgrade). Everything else — media management, dashboards, admin
 interfaces — still hung off a **shared dedicated server** that ran Pangolin as a reverse proxy
 and routed back home to me through an IPsec tunnel.
 
@@ -54,8 +54,8 @@ On the LAN, AdGuard rewrites all `*.vugas.de` straight to Pangolin, so home devi
 the detour via the public IP. Three auth classes sort the services:
 
 - **Public** — portfolio, Jellyfin, Vaultwarden, the status page: their own app login, no SSO
-  wall (family and strangers don't have Authentik accounts).
-- **Gated** — \*arr, SABnzbd, Paperless, Firefly, the Proxmox web UI, the OPNsense web UI and
+  wall (not every user has an Authentik account).
+- **Gated** — media management, Paperless, Firefly, the Proxmox web UI, the OPNsense web UI and
   co.: Pangolin enforces the Authentik login in front of them.
 - **Break-glass** — every service stays reachable internally via its direct IP, in case SSO is
   ever down.
@@ -195,7 +195,7 @@ immediate safety net:
    applies.
 3. **DNS:** And here came one more surprise. The wildcard `*.vugas.de` wasn't an A record at all,
    but a CNAME to the dedicated server. So I switched it to an A record with my home IP. Even so,
-   `sonarr` & co. promptly still pointed to the old server: they had **their own, specific**
+   some internal services promptly still pointed to the old server: they had **their own, specific**
    records that overrode the wildcard. Those had to be moved one by one.
 
 Because my home IP is dynamic, the final touch was extending the DDNS updater: besides the
