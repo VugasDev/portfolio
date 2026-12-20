@@ -83,6 +83,12 @@
     line-height: 1.55;
   }
 
+  /* Sehr schmale Handys: Ein einzelnes langes Wort darf die Seite nicht breiter machen als den Bildschirm.
+     Getrennt werden nur Wörter ab 15 Buchstaben, sonst zerfallen auch kurze Wörter und Namen. */
+  @media (max-width: 359px) {
+    h1, h2, h3, dd { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 15 5 5; }
+  }
+
   a { color: var(--color-text); text-decoration: none; transition: color 160ms var(--ease-out); }
   a:hover { color: var(--color-accent); }
 
@@ -506,6 +512,7 @@
     border-radius: 6px;
     padding: 1px 5px;
     font-size: 0.875em;
+    overflow-wrap: break-word;
   }
   /* Typography-Plugin setzt Backticks vor/hinter Inline-Code – bei eigener Box überflüssig. */
   .prose code::before, .prose code::after { content: none; }

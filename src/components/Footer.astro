@@ -60,12 +60,12 @@ const legal = lang === 'en'
   </div>
 
   <div class="border-t border-(--color-border)">
-    <div class="mx-auto max-w-[1280px] px-5 md:px-8 h-10 flex items-center justify-between
+    <div class="mx-auto max-w-[1280px] px-5 md:px-8 min-h-10 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1
                 text-[0.66rem] tracking-[0.14em] uppercase text-(--color-muted-deep)"
          style="font-family: var(--font-display)">
       <span class="text-(--color-muted)">vugas.de &mdash; {year}</span>
       <span class="hidden sm:inline text-(--color-muted-deep)">Homelab &middot; Self-Hosting &middot; AI</span>
-      <span class="flex items-center gap-4">
+      <span class="flex flex-wrap items-center gap-x-4 gap-y-1">
         {legal.map(l => (
           <a href={l.href} hreflang={lang === 'en' ? 'de' : undefined} class="hover:text-(--color-text-soft) transition-colors">{l.label}</a>
         ))}

@@ -63,7 +63,7 @@ const alternates = altHref ? [{ lang, href: selfHref }, { lang: otherLang, href:
           <ul>
             {groupedByYear.get(y)!.map((p, i) => (
               <li>
-                <a href={localePath(lang, `/blog/${p.id}`)} class="group grid grid-cols-[5rem_1fr_auto] items-baseline gap-5
+                <a href={localePath(lang, `/blog/${p.id}`)} class="group grid grid-cols-[5rem_minmax(0,1fr)_auto] items-baseline gap-5
                                                  py-5 border-t border-(--color-border)
                                                  transition-transform duration-200 hover:translate-x-2"
                    style="transition-timing-function: var(--ease-out); will-change: transform;">

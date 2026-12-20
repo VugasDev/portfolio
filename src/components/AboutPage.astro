@@ -100,11 +100,11 @@ const { facts, nowItems, builds } = copy;
 
       <aside class="col-span-12 md:col-span-4 md:pt-3">
         <div class="rise rise-4 rule mb-5"><span>File</span></div>
-        <dl class="rise rise-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-3.5"
+        <dl class="rise rise-5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-3.5 md:max-lg:grid-cols-1 md:max-lg:gap-y-1"
             style="font-family: var(--font-mono)">
           {facts.map(([k, v]) => (
             <>
-              <dt class="text-(--color-muted-deep) text-[0.64rem] tracking-[0.18em] uppercase pt-0.5">{k}</dt>
+              <dt class="text-(--color-muted-deep) text-[0.64rem] tracking-[0.18em] uppercase pt-0.5 md:max-lg:mt-3 md:max-lg:first:mt-0">{k}</dt>
               <dd class="text-(--color-text-soft) text-[0.82rem] leading-snug" set:html={v}></dd>
             </>
           ))}
